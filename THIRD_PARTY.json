@@ -1,13 +1,11 @@
 {
   "reviewed": true,
   "reviewedAt": "2026-11-29T16:10:16+08:00",
-  "scope": "本项目直接使用的API/SDK输入、外部运行依赖及构建工具；非整个操作系统或宿主的穷尽许可审计",
+  "scope": "项目使用的编译依赖、运行时接口和构建工具。",
   "projectLicense": {
     "spdx": "Apache-2.0",
     "copyrightHolder": "caixukun6817",
-    "copyrightYear": 2026,
-    "copyrightHolderConfirmed": true,
-    "publicGrantIssued": true
+    "copyrightYear": 2026
   },
   "items": [
     {
@@ -25,9 +23,7 @@
       ],
       "scope": "compile-only",
       "sha256": "a515dd7a53cd7a47c05e101dff77d61acb3091a97b20a885b9ea3494412db985",
-      "redistributionScope": "current-whitelisted-project-source-apk-interface-references-and-unmodified-license-notices-only",
-      "binaryRedistributionAuthorized": false,
-      "binaryAuthorizationMeaning": "本次发布审查不授权捆绑上游二进制；并非断言上游许可证一律禁止有条件分发。未来另审。",
+      "redistributionScope": "project-source-apk-interface-references-and-license-texts-only",
       "upstreamBinaryRedistributionAssessed": false
     },
     {
@@ -43,9 +39,7 @@
       "noticeFiles": [],
       "scope": "compile-only",
       "sha256": "ee568219aa3754977207a8fd849fdbf3a299658dd26dd0907d39ca830587f8aa",
-      "redistributionScope": "current-whitelisted-project-source-apk-interface-references-and-unmodified-license-notices-only",
-      "binaryRedistributionAuthorized": false,
-      "binaryAuthorizationMeaning": "本次发布审查不授权捆绑上游二进制；并非断言上游许可证一律禁止有条件分发。未来另审。",
+      "redistributionScope": "project-source-apk-interface-references-and-license-texts-only",
       "upstreamBinaryRedistributionAssessed": false
     },
     {
@@ -61,9 +55,7 @@
       "noticeFiles": [],
       "scope": "resource-link-input",
       "sha256": "17ec5ec253c45463160c5a37e9bae5f41b35184010cbdd9240749c7d30e1afd7",
-      "redistributionScope": "current-whitelisted-project-source-apk-interface-references-and-unmodified-license-notices-only",
-      "binaryRedistributionAuthorized": false,
-      "binaryAuthorizationMeaning": "本次发布审查不授权捆绑上游二进制；并非断言上游许可证一律禁止有条件分发。未来另审。",
+      "redistributionScope": "project-source-apk-interface-references-and-license-texts-only",
       "upstreamBinaryRedistributionAssessed": false
     },
     {
@@ -81,9 +73,7 @@
       ],
       "scope": "build-tool",
       "sha256": "900dfbc649519969fc5a4c7520d6b7355338e565fa1249874e0190b8d61b1199",
-      "redistributionScope": "current-whitelisted-project-source-apk-interface-references-and-unmodified-license-notices-only",
-      "binaryRedistributionAuthorized": false,
-      "binaryAuthorizationMeaning": "本次发布审查不授权捆绑上游二进制；并非断言上游许可证一律禁止有条件分发。未来另审。",
+      "redistributionScope": "project-source-apk-interface-references-and-license-texts-only",
       "upstreamBinaryRedistributionAssessed": false
     },
     {
@@ -98,9 +88,7 @@
       "redistributed": false,
       "noticeFiles": [],
       "scope": "build-tool",
-      "redistributionScope": "current-whitelisted-project-source-apk-interface-references-and-unmodified-license-notices-only",
-      "binaryRedistributionAuthorized": false,
-      "binaryAuthorizationMeaning": "本次发布审查不授权捆绑上游二进制；并非断言上游许可证一律禁止有条件分发。未来另审。",
+      "redistributionScope": "project-source-apk-interface-references-and-license-texts-only",
       "upstreamBinaryRedistributionAssessed": false
     },
     {
@@ -115,9 +103,7 @@
       "redistributed": false,
       "noticeFiles": [],
       "scope": "build-tool",
-      "redistributionScope": "current-whitelisted-project-source-apk-interface-references-and-unmodified-license-notices-only",
-      "binaryRedistributionAuthorized": false,
-      "binaryAuthorizationMeaning": "本次发布审查不授权捆绑上游二进制；并非断言上游许可证一律禁止有条件分发。未来另审。",
+      "redistributionScope": "project-source-apk-interface-references-and-license-texts-only",
       "upstreamBinaryRedistributionAssessed": false
     },
     {
@@ -132,9 +118,7 @@
       "redistributed": false,
       "noticeFiles": [],
       "scope": "build-tool",
-      "redistributionScope": "current-whitelisted-project-source-apk-interface-references-and-unmodified-license-notices-only",
-      "binaryRedistributionAuthorized": false,
-      "binaryAuthorizationMeaning": "本次发布审查不授权捆绑上游二进制；并非断言上游许可证一律禁止有条件分发。未来另审。",
+      "redistributionScope": "project-source-apk-interface-references-and-license-texts-only",
       "upstreamBinaryRedistributionAssessed": false
     },
     {
@@ -149,9 +133,7 @@
       "redistributed": false,
       "noticeFiles": [],
       "scope": "build-tool",
-      "redistributionScope": "current-whitelisted-project-source-apk-interface-references-and-unmodified-license-notices-only",
-      "binaryRedistributionAuthorized": false,
-      "binaryAuthorizationMeaning": "本次发布审查不授权捆绑上游二进制；并非断言上游许可证一律禁止有条件分发。未来另审。",
+      "redistributionScope": "project-source-apk-interface-references-and-license-texts-only",
       "upstreamBinaryRedistributionAssessed": false
     },
     {
@@ -166,9 +148,7 @@
       "redistributed": false,
       "noticeFiles": [],
       "scope": "build-tool",
-      "redistributionScope": "current-whitelisted-project-source-apk-interface-references-and-unmodified-license-notices-only",
-      "binaryRedistributionAuthorized": false,
-      "binaryAuthorizationMeaning": "本次发布审查不授权捆绑上游二进制；并非断言上游许可证一律禁止有条件分发。未来另审。",
+      "redistributionScope": "project-source-apk-interface-references-and-license-texts-only",
       "upstreamBinaryRedistributionAssessed": false
     },
     {
@@ -183,9 +163,7 @@
       "redistributed": false,
       "noticeFiles": [],
       "scope": "build-tool",
-      "redistributionScope": "current-whitelisted-project-source-apk-interface-references-and-unmodified-license-notices-only",
-      "binaryRedistributionAuthorized": false,
-      "binaryAuthorizationMeaning": "本次发布审查不授权捆绑上游二进制；并非断言上游许可证一律禁止有条件分发。未来另审。",
+      "redistributionScope": "project-source-apk-interface-references-and-license-texts-only",
       "upstreamBinaryRedistributionAssessed": false
     },
     {
@@ -200,9 +178,7 @@
       "redistributed": false,
       "noticeFiles": [],
       "scope": "build-tool",
-      "redistributionScope": "current-whitelisted-project-source-apk-interface-references-and-unmodified-license-notices-only",
-      "binaryRedistributionAuthorized": false,
-      "binaryAuthorizationMeaning": "本次发布审查不授权捆绑上游二进制；并非断言上游许可证一律禁止有条件分发。未来另审。",
+      "redistributionScope": "project-source-apk-interface-references-and-license-texts-only",
       "upstreamBinaryRedistributionAssessed": false
     },
     {
@@ -217,18 +193,15 @@
       "redistributed": false,
       "noticeFiles": [],
       "scope": "host-provided-runtime",
-      "redistributionScope": "current-whitelisted-project-source-apk-interface-references-and-unmodified-license-notices-only",
-      "binaryRedistributionAuthorized": false,
-      "binaryAuthorizationMeaning": "本次发布审查不授权捆绑上游二进制；并非断言上游许可证一律禁止有条件分发。未来另审。",
+      "redistributionScope": "project-source-apk-interface-references-and-license-texts-only",
       "upstreamBinaryRedistributionAssessed": false
     }
   ],
   "evidenceGaps": [
-    "SDK35与SDK29输入缺原始下载URL、commit和精确平台revision；本地SDK35 zip截断，不作为r02证据",
-    "工具完整内部依赖未随项目分发；不对其独立再分发作授权判断",
-    "宿主内RxJava确切版本与发行未单独审计",
-    "原创性检查仅为源码/资源/实际APK范围的技术审查，不构成权属保证"
+    "Android API35与API29编译输入缺少原始下载URL、commit和精确SDK revision；现有SDK35 ZIP不完整，不能用来确认r02。",
+    "SDK、工具及其内部依赖不随本项目分发；另行分发前需要核对对应组件的全部许可证和声明。",
+    "RxJava来自番茄运行时，具体版本尚未确认；上游通用许可不代表宿主整体发行许可。"
   ],
-  "redistributionFieldMeaning": "allowed仅指当前显式白名单的本项目源码/资源、自建APK、接口引用、来源说明及未修改完整许可参考可以按其各自条款发布；不表示上游SDK/工具/宿主二进制已获再分发审查或授权。",
+  "redistributionFieldMeaning": "SDK、框架和构建工具由外部提供，不随仓库或APK分发。allowed仅适用于本项目的代码、资源、接口引用和完整许可文本，不包含上游组件本体；另行分发依赖二进制前需要单独核对其许可证。",
   "upstreamBinaryRedistributionAssessed": false
 }
