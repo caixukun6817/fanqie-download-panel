@@ -1,0 +1,31 @@
+# Signing material and credentials
+signing/
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+.env
+.env.*
+local.properties
+# Build, archives, samples and private workflow records
+build/
+.backup/
+analysis/
+修订/
+.publish-preview/
+release-assets/
+.todo.md
+latest-apk.txt
+build-report.json
+# Local tools and editor state
+.gradle/
+.idea/
+.vscode/
+__pycache__/
+*.pyc
+# Binary deliverables belong in Release assets only
+*.apk
+*.aab
+*.aar
+*.jar
