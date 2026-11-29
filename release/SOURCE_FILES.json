@@ -1,5 +1,5 @@
 {
-  "version": "v0.1.7",
+  "version": "v0.1.8",
   "files": [
     ".gitignore",
     "README.md",
@@ -16,6 +16,7 @@
     "licenses/Apache-2.0.txt",
     "licenses/R8-TOOL-LICENSE.txt",
     "release/build-proof-v0.1.7.json",
+    "release/build-proof-v0.1.8.json",
     "release/SOURCE_FILES.json",
     "app/src/main/AndroidManifest.xml",
     "app/src/main/java/dev/dsh/fanqie/panel/DirectorySync.java",
@@ -31,6 +32,8 @@
     "app/src/main/java/dev/dsh/fanqie/panel/QueueEngine.java",
     "app/src/main/java/dev/dsh/fanqie/panel/ReaderBridge.java",
     "app/src/main/java/dev/dsh/fanqie/panel/TxtExporter.java",
+    "app/src/main/java/dev/dsh/fanqie/panel/UiKit.java",
+    "app/src/main/res/drawable/bg_dialog_surface.xml",
     "app/src/main/res/drawable/ic_brand_mark.xml",
     "app/src/main/res/drawable/ic_launcher_foreground.xml",
     "app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml",
@@ -49,10 +52,11 @@
     ".backup/**",
     "修订/**",
     ".publish-preview/**",
-    "release-assets/**",
+    "release-assets/** (the self-built APK is attached separately as the Release asset)",
     ".todo.md",
     "build-report.json",
     "latest-apk.txt",
-    "external dependency jars and original host APKs"
+    "external dependency jars and original host APKs",
+    "user-provided Miuix archive and private preview copies"
   ]
 }

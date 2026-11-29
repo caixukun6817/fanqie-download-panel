@@ -2,7 +2,7 @@
 
 ## 构建环境与状态
 
-0.1.7（versionCode 8）使用手机上的 Ubuntu/ARM 环境构建，OpenJDK 为 21.0.13.1，Java 编译参数为 `javac --release 17`，D8/R8 为 8.3.37，minSdk 为 29（Android 10），targetSdk 为 35。详细工具版本、许可证和外部制品 SHA-256 见 [THIRD_PARTY.json](THIRD_PARTY.json)。
+0.1.8（versionCode 9）使用手机上的 Ubuntu/ARM 环境构建，OpenJDK 为 21.0.13.1，Java 编译参数为 `javac --release 17`，D8/R8 为 8.3.37，minSdk 为 29（Android 10），targetSdk 为 35。详细工具版本、许可证和外部制品 SHA-256 见 [THIRD_PARTY.json](THIRD_PARTY.json)。
 
 该版本 APK 已完成编译、原签名签署和离线结构检查，尚未安装或进行真机功能测试。构建成功不代表功能、性能或设备兼容性已经验证。
 

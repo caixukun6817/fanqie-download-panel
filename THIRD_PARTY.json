@@ -1,7 +1,7 @@
 {
   "reviewed": true,
-  "reviewedAt": "2026-11-29T16:10:16+08:00",
-  "scope": "项目使用的编译依赖、运行时接口和构建工具。",
+  "reviewedAt": "2026-11-29T18:49:33+08:00",
+  "scope": "项目使用的编译依赖、运行时接口、构建工具和 UI 视觉参考。",
   "projectLicense": {
     "spdx": "Apache-2.0",
     "copyrightHolder": "caixukun6817",
@@ -194,6 +194,21 @@
       "noticeFiles": [],
       "scope": "host-provided-runtime",
       "redistributionScope": "project-source-apk-interface-references-and-license-texts-only",
+      "upstreamBinaryRedistributionAssessed": false
+    },
+    {
+      "name": "Miuix UI（视觉参考）",
+      "author": "YuKongA",
+      "url": "https://github.com/compose-miuix-ui/miuix",
+      "version": "3526cfe2ca0779c5a2eab99af8737a96c9a8a885",
+      "license": "Apache-2.0",
+      "modified": "未复制、修改或链接其源码、库或素材；仅参考分组卡片与层级方案，并以独立原生 Java 代码实现本项目 UI",
+      "obligations": "当前不分发 Miuix 源码、组件或素材；保留来源和许可信息作为设计参考说明。",
+      "redistribution": "allowed",
+      "redistributed": false,
+      "noticeFiles": [],
+      "scope": "ui-design-reference",
+      "sourceArchiveSha256": "642c21ca6355b30efc7a5f64f41370358f7dfca155ef2cfe9e9ecf75274c91e1",
       "upstreamBinaryRedistributionAssessed": false
     }
   ],

@@ -44,7 +44,7 @@ if [ ! -r "$ROOT/signing/fanqie-panel.jks" ] || [ ! -r "$ROOT/signing/password" 
     printf '%s\n' '缺少原项目签名材料；停止升级构建，不重新生成签名。' >&2
     exit 1
 fi
-APK="$OUTDIR/安装包/番茄下载面板_0.1.7_${STAMP}_api102.apk"
+APK="$OUTDIR/安装包/番茄下载面板_0.1.8_${STAMP}_api102.apk"
 IFS= read -r FQ_SIGNING_PASS < "$ROOT/signing/password"
 export FQ_SIGNING_PASS
 apksigner sign --ks "$ROOT/signing/fanqie-panel.jks" --ks-key-alias fanqie-panel --ks-pass env:FQ_SIGNING_PASS --key-pass env:FQ_SIGNING_PASS --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true --out "$APK" "$BUILD/aligned.apk"

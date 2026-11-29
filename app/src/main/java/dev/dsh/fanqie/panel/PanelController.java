@@ -24,9 +24,9 @@ import java.util.*;
 
 /** Activity-local presentation only. Queue, storage and export services remain independent. */
 public final class PanelController {
-    private static final int BG=0xff111820, BOOK=0xff17212c, CARD=0xff1d2834, LINE=0xff303d4b;
-    private static final int INK=0xfff3f5f7, MUTED=0xffa9b8c8, SOFT=0xff90a1b4, ACCENT=0xffff795a;
-    private static final int GOOD=0xff89d9b6, WARN=0xffffce88, BAD=0xffffa19a;
+    private static final int BG=UiKit.BACKGROUND, BOOK=UiKit.SURFACE, CARD=UiKit.SURFACE_CONTAINER, LINE=UiKit.OUTLINE;
+    private static final int INK=UiKit.TEXT, MUTED=UiKit.MUTED, SOFT=UiKit.SOFT, ACCENT=UiKit.ACCENT;
+    private static final int GOOD=UiKit.GOOD, WARN=UiKit.WARNING, BAD=UiKit.ERROR;
     private final Handler main=new Handler(Looper.getMainLooper());
     private final Map<Activity,Ui> views=new WeakHashMap<>();
     private WeakReference<Activity> active=new WeakReference<>(null);
@@ -124,7 +124,7 @@ public final class PanelController {
             currentTitle=label(a,"正在读取书籍…",15,INK);currentTitle.setTypeface(Typeface.DEFAULT,Typeface.BOLD);currentTitle.setMaxLines(2);currentTitle.setEllipsize(TextUtils.TruncateAt.END);addBelow(a,book,currentTitle,5);
             currentChapter=label(a,"",12,MUTED);currentChapter.setMaxLines(2);currentChapter.setEllipsize(TextUtils.TruncateAt.END);addBelow(a,book,currentChapter,5);
             catalog=label(a,"目录尚未就绪",11,SOFT);addBelow(a,book,catalog,7);
-            LinearLayout imports=row(a);imports.setBaselineAligned(false);
+                LinearLayout imports=row(a);imports.setBaselineAligned(false);
             addWeighted(a,imports,button(a,"当前章",false,()->importRange(0)),true);
             addWeighted(a,imports,button(a,"选范围",false,this::chooseRange),true);
             addWeighted(a,imports,button(a,"已加载目录",false,()->importRange(1)),false);addBelow(a,body,imports,10);
@@ -144,18 +144,18 @@ public final class PanelController {
         }
         void showTools(){
             Activity a=activity.get();if(a==null)return;
-            showDialog(builder(a).setTitle("面板工具").setItems(new String[]{"刷新当前书籍 / 目录","TXT 导出目录","使用说明与运行信息","后台导出诊断"},(d,which)->{
+            showDialog(UiKit.dialogBuilder(a).setTitle("面板工具").setItems(new String[]{"刷新当前书籍 / 目录","TXT 导出目录","使用说明与运行信息","后台导出诊断"},(d,which)->{
                 if(which==0)refreshCurrent();
                 else if(which==1){try{a.startActivity(new android.content.Intent().setClassName(ExportProtocol.MODULE,ExportProtocol.MODULE+".MainActivity"));}catch(Exception e){showResult("无法打开模块设置，请从模块独立入口修改目录");}}
                 else if(which==3)showDialog(ExportDiagnostics.dialog(a));
-                else showText("使用说明与运行信息",runtime+"\n\n模块0.1.7 · API102专用\n静态适配：番茄免费小说7.4.5.32\n\n导入数量只代表当前已加载目录，不保证整本书完整。沿宿主正常访问权限获取正文，任意章节失败即停止自动请求，不修改付费或授权判断。\n\n离页暂停，返回同书自动续传；手动暂停、取消或错误保持停止。重启番茄后需手动继续。\n\nTXT在后台导出，结果保留在任务卡片。目录在独立App设置并应用一次；导出由番茄直接完成，无需打开或保活独立App。任务与正文保存在番茄私有目录，清除番茄数据或卸载会丢失；请及时导出。\n\n不读取LSPosed配置库。本构建未做真机验证。");
+                else showText("使用说明与运行信息",runtime+"\n\n模块0.1.8 · API102专用\n静态适配：番茄免费小说7.4.5.32\n\n导入数量只代表当前已加载目录，不保证整本书完整。沿宿主正常访问权限获取正文，任意章节失败即停止自动请求，不修改付费或授权判断。\n\n离页暂停，返回同书自动续传；手动暂停、取消或错误保持停止。重启番茄后需手动继续。\n\nTXT在后台导出，结果保留在任务卡片。目录在独立App设置并应用一次；导出由番茄直接完成，无需打开或保活独立App。任务与正文保存在番茄私有目录，清除番茄数据或卸载会丢失；请及时导出。\n\n不读取LSPosed配置库。本构建未做真机验证。");
             }).setNegativeButton("关闭",null).create());
         }
         void showDialog(AlertDialog next){
             Activity a=activity.get();if(a==null||a.isFinishing()||a.isDestroyed()||active.get()!=a)return;
             closeAuxiliary();auxiliary=next;
             next.setOnDismissListener(d->{if(auxiliary==next)auxiliary=null;});next.show();
-            for(int id:new int[]{-1,-2,-3}){Button b=next.getButton(id);if(b!=null)b.setTextColor(ACCENT);}
+            UiKit.styleDialog(next);
         }
         void showText(String title,String message){Activity a=activity.get();if(a!=null)showDialog(builder(a).setTitle(title).setMessage(message).setPositiveButton("关闭",null).create());}
         void refreshCurrent(){
@@ -173,28 +173,28 @@ public final class PanelController {
                 ReaderBridge.Snapshot s=ReaderBridge.snapshot(a);
                 List<ReaderBridge.ChapterRef> selected=new ArrayList<>();
                 for(ReaderBridge.ChapterRef p:s.chapters)if(mode==1||p.id.equals(s.chapterId))selected.add(p);
-                if(selected.isEmpty()){toast(a,"当前章节尚不在目录中，请刷新");return;}
+                if(selected.isEmpty()){showResult("当前章节尚不在目录中，请刷新");return;}
                 if(mode==1){showDialog(builder(a).setTitle("导入已加载目录？").setMessage("《"+s.title+"》共"+selected.size()+"章。将串行获取可正常访问的内容；不保证目录完整或所有章节可下载。").setPositiveButton("导入并开始",(d,w)->enqueue(s,selected)).setNegativeButton("取消",null).create());}
                 else enqueue(s,selected);
-            }catch(Exception e){toast(a,"无法读取当前书籍，请等待加载后刷新");}
+            }catch(Exception e){showResult("无法读取当前书籍，请等待加载后刷新");}
         }
         void chooseRange(){
             Activity a=activity.get();if(a==null)return;
             try{
                 ReaderBridge.Snapshot s=ReaderBridge.snapshot(a);LinearLayout form=column(a);form.setPadding(dp(a,20),0,dp(a,20),0);
-                EditText start=new EditText(a),end=new EditText(a);start.setInputType(2);end.setInputType(2);start.setTextColor(INK);end.setTextColor(INK);start.setHintTextColor(MUTED);end.setHintTextColor(MUTED);
-                start.setHint("起始章序号，从1开始");end.setHint("结束章序号，最多"+s.chapters.size());start.setText("1");end.setText(String.valueOf(s.chapters.size()));form.addView(start);form.addView(end);
+                EditText start=new EditText(a),end=new EditText(a);start.setInputType(2);end.setInputType(2);UiKit.styleEditText(start);UiKit.styleEditText(end);
+                start.setHint("起始章序号 · 从 1 开始");end.setHint("结束章序号 · 最多 "+s.chapters.size());start.setText("1");end.setText(String.valueOf(s.chapters.size()));form.addView(start);form.addView(end);
                 AlertDialog chooser=builder(a).setTitle("选择目录范围").setView(form).setPositiveButton("导入并开始",null).setNegativeButton("取消",null).create();chooser.setOnShowListener(d->chooser.getButton(-1).setOnClickListener(v->{
                     try{int lo=Integer.parseInt(start.getText().toString()),hi=Integer.parseInt(end.getText().toString());if(lo<1||hi<lo||hi>s.chapters.size())throw new IllegalArgumentException();enqueue(s,new ArrayList<>(s.chapters.subList(lo-1,hi)));chooser.dismiss();}catch(Exception e){toast(a,"请填写有效的起止章序号");}
                 }));showDialog(chooser);
-            }catch(Exception e){toast(a,"目录尚未加载，请先刷新");}
+            }catch(Exception e){showResult("目录尚未加载，请先刷新");}
         }
         void enqueue(ReaderBridge.Snapshot s,List<ReaderBridge.ChapterRef> selected){Activity a=activity.get();if(a==null)return;QueueEngine q=QueueEngine.get(a);q.attach(s.client,s.bookId);q.importBook(s,selected,this::result);}
         void result(String text){main.post(()->showResult(text));}
         void showResult(String text){
             Activity a=activity.get();if(a==null||a.isDestroyed())return;
             operationText=text;lastRender="";
-            if(active.get()==a)toast(a,text);
+            if(active.get()==a&&(dialog==null||!dialog.isShowing()))toast(a,text);
             if(dialog!=null)render();
         }
         void beginExport(QueueEngine q,QueueEngine.ViewState job){
@@ -239,7 +239,7 @@ public final class PanelController {
         }
         void confirmDelete(Activity a,QueueEngine q,QueueEngine.ViewState j){
             LinearLayout form=column(a);form.setPadding(dp(a,20),dp(a,6),dp(a,20),dp(a,8));
-            CheckBox clear=new CheckBox(a);clear.setText("同时清理该任务章节缓存");clear.setTextColor(MUTED);clear.setChecked(false);form.addView(clear);
+                CheckBox clear=new CheckBox(a);clear.setText("同时清理该任务章节缓存");UiKit.styleCheckBox(clear);clear.setChecked(false);form.addView(clear);
             showDialog(builder(a).setTitle("删除任务？")
                 .setMessage("《"+j.title+"》\n\n删除后移除队列卡片；已导出的TXT保留。\n不勾选则保留章节缓存；勾选后尚未导出的正文缓存也会清除。")
                 .setView(form).setNegativeButton("保留任务",null)
@@ -252,7 +252,7 @@ public final class PanelController {
             String signature=fingerprint.toString();if(signature.equals(lastRender))return;lastRender=signature;
             int y=scroll.getScrollY();long revision=++renderRevision;
             summary.setText(list.size()+" 本");
-            String message=global.isEmpty()?operationText:global;notice.setText(message);notice.setVisibility(message.isEmpty()?View.GONE:View.VISIBLE);
+            String message=global.isEmpty()?operationText:global;notice.setText(message);notice.setTextColor(UiKit.statusColor(message));UiKit.styleStatus(notice,message);notice.setVisibility(message.isEmpty()?View.GONE:View.VISIBLE);
             cards.removeAllViews();
             if(list.isEmpty()){
                 LinearLayout empty=column(a);empty.setPadding(dp(a,16),dp(a,20),dp(a,16),dp(a,20));empty.setBackground(shape(a,BOOK,16,0));
@@ -261,7 +261,7 @@ public final class PanelController {
             }
             for(QueueEngine.ViewState j:list){
                 int tone=stateColor(j.state);
-                LinearLayout card=column(a);card.setPadding(dp(a,14),dp(a,14),dp(a,14),dp(a,12));card.setBackground(shape(a,CARD,16,LINE));
+                LinearLayout card=column(a);card.setPadding(dp(a,16),dp(a,15),dp(a,16),dp(a,14));card.setBackground(shape(a,CARD,18,LINE));
                 LinearLayout.LayoutParams cp=new LinearLayout.LayoutParams(-1,-2);cp.bottomMargin=dp(a,10);cards.addView(card,cp);
                 TextView name=label(a,j.title,16,INK);name.setTypeface(Typeface.DEFAULT,Typeface.BOLD);name.setMaxLines(2);name.setEllipsize(TextUtils.TruncateAt.END);name.setContentDescription(j.title);name.setOnClickListener(v->showTaskDetails(j));card.addView(name);
                 LinearLayout statusLine=row(a);
@@ -302,19 +302,14 @@ public final class PanelController {
     }
     private static String stateName(String s){switch(s){case"deleting":return"正在删除";case"queued":return"已排队";case"running":return"下载中";case"waiting":return"等待阅读页";case"done":return"已完成";case"partial":return"部分完成";case"cancelled":return"已取消";case"error":return"任务异常";default:return"已暂停";}}
     private static int stateColor(String s){switch(s){case"done":return GOOD;case"error":case"partial":return BAD;case"running":case"queued":return ACCENT;case"waiting":case"deleting":return WARN;default:return MUTED;}}
-    private static int dp(Activity a,int v){return(int)(a.getResources().getDisplayMetrics().density*v+.5f);}
+    private static int dp(Activity a,int v){return UiKit.dp(a,v);}
     private static int tint(int color){return 0x18000000|(color&0x00ffffff);}
-    private static GradientDrawable shape(Activity a,int color,int radius,int stroke){GradientDrawable d=new GradientDrawable();d.setColor(color);d.setCornerRadius(dp(a,radius));if(stroke!=0)d.setStroke(dp(a,1),stroke);return d;}
+    private static GradientDrawable shape(Activity a,int color,int radius,int stroke){return UiKit.shape(a,color,radius,stroke);}
     private static LinearLayout column(Activity a){LinearLayout v=new LinearLayout(a);v.setOrientation(LinearLayout.VERTICAL);return v;}
     private static LinearLayout row(Activity a){LinearLayout v=new LinearLayout(a);v.setOrientation(LinearLayout.HORIZONTAL);v.setGravity(Gravity.CENTER_VERTICAL);return v;}
-    private static TextView label(Activity a,String s,int size,int color){TextView t=new TextView(a);t.setText(s);t.setTextColor(color);t.setTextSize(size);t.setIncludeFontPadding(false);t.setFontFeatureSettings("tnum");return t;}
+    private static TextView label(Activity a,String s,int size,int color){TextView t=UiKit.text(a,s,size,color,false);t.setFontFeatureSettings("tnum");return t;}
     private static TextView button(Activity a,String s,boolean primary,Runnable run){
-        TextView t=label(a,s,13,primary?0xff2b1710:INK);t.setGravity(Gravity.CENTER);t.setTypeface(Typeface.DEFAULT,Typeface.BOLD);t.setPadding(dp(a,12),dp(a,10),dp(a,12),dp(a,10));t.setMinHeight(dp(a,44));
-        StateListDrawable bg=new StateListDrawable();
-        bg.addState(new int[]{android.R.attr.state_pressed},shape(a,primary?0xfff06446:0xff303f50,11,primary?0:LINE));
-        bg.addState(new int[]{android.R.attr.state_focused},shape(a,primary?0xfff06446:0xff303f50,11,primary?0:LINE));
-        bg.addState(new int[0],shape(a,primary?ACCENT:0xff243140,11,primary?0:LINE));t.setBackground(bg);
-        t.setClickable(true);t.setFocusable(true);t.setOnClickListener(v->{try{run.run();}catch(Exception e){toast(a,"操作未完成："+e.getClass().getSimpleName());}});return t;
+        return UiKit.action(a,s,primary,()->{try{run.run();}catch(Exception e){toast(a,"操作未完成："+e.getClass().getSimpleName());}});
     }
     private static TextView iconAction(Activity a,String symbol,String description,Runnable run){
         TextView t=button(a,symbol,false,run);t.setTextSize(22);t.setTextColor(MUTED);t.setPadding(0,dp(a,4),0,dp(a,4));t.setContentDescription(description);
@@ -328,7 +323,7 @@ public final class PanelController {
     private static void addWeighted(Activity a,LinearLayout row,View child,boolean gap){LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,-2,1);if(gap)p.rightMargin=dp(a,6);row.addView(child,p);}
     private static void addBelow(Activity a,LinearLayout parent,View child,int gap){addBelow(a,parent,child,gap,-2);}
     private static void addBelow(Activity a,LinearLayout parent,View child,int gap,int height){LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,height<0?height:dp(a,height));p.topMargin=dp(a,gap);parent.addView(child,p);}
-    private static AlertDialog.Builder builder(Activity a){return new AlertDialog.Builder(a,android.R.style.Theme_Material_Dialog_Alert);}
+    private static AlertDialog.Builder builder(Activity a){return UiKit.dialogBuilder(a);}
     private static void toast(Activity a,String text){Toast.makeText(a,text,Toast.LENGTH_LONG).show();}
     /** Caps only the scrollable body; a wrap-content panel keeps close/tools visible on small screens. */
     private static final class ContentScroll extends ScrollView {

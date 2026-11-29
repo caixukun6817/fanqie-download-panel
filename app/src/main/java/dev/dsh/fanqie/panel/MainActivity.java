@@ -21,14 +21,14 @@ import android.widget.Toast;
 
 /** Standalone launcher UI for the host-process downloader module. */
 public final class MainActivity extends Activity {
-    private static final int BG = Color.rgb(18, 19, 22);
-    private static final int SURFACE = Color.rgb(29, 31, 35);
-    private static final int SURFACE_ALT = Color.rgb(37, 39, 44);
-    private static final int ORANGE = Color.rgb(255, 112, 76);
-    private static final int TEXT = Color.rgb(246, 244, 241);
-    private static final int MUTED = Color.rgb(164, 166, 171);
-    private static final int SOFT = Color.rgb(112, 116, 123);
-    private static final int LINE = Color.rgb(53, 56, 62);
+    private static final int BG = UiKit.BACKGROUND;
+    private static final int SURFACE = UiKit.SURFACE_CONTAINER;
+    private static final int SURFACE_ALT = UiKit.SURFACE_HIGH;
+    private static final int ORANGE = UiKit.ACCENT;
+    private static final int TEXT = UiKit.TEXT;
+    private static final int MUTED = UiKit.MUTED;
+    private static final int SOFT = UiKit.SOFT;
+    private static final int LINE = UiKit.OUTLINE;
     private static final int PICK_EXPORT_TREE = 0x6f50;
     private TextView exportLocation, syncState, resetDirectory;
     private Button chooseDirectory, applyDirectory;
@@ -71,32 +71,54 @@ public final class MainActivity extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         page.addView(buildHeader(), matchWrap());
-        addSpace(page, 24);
-        page.addView(label("轻一点，慢慢收好", ORANGE, 12, true), matchWrap());
-        addSpace(page, 8);
-        page.addView(label("番茄下载面板", TEXT, 29, true), matchWrap());
-        addSpace(page, 7);
-        page.addView(label("下载任务与进度在番茄阅读页内查看。", MUTED, 14, false), matchWrap());
-        addSpace(page, 20);
+        addSpace(page, 18);
+        page.addView(buildHero(), matchWrap());
+        addSpace(page, 17);
 
+        addSection(page, "模块与适配");
         page.addView(buildScopeCard(), matchWrap());
-        addSpace(page, 14);
+        addSpace(page, 18);
+
+        addSection(page, "TXT 保存");
         page.addView(buildExportCard(), matchWrap());
-        addSpace(page, 14);
+        addSpace(page, 18);
+
+        addSection(page, "快速开始");
         page.addView(buildLaunchCard(), matchWrap());
-        addSpace(page, 14);
+        addSpace(page, 12);
         page.addView(buildProgressCard(), matchWrap());
-        addSpace(page, 14);
+        addSpace(page, 18);
+
+        addSection(page, "运行说明");
         page.addView(buildActivationCard(), matchWrap());
-        addSpace(page, 14);
+        addSpace(page, 12);
         page.addView(buildBehaviorCard(), matchWrap());
-        addSpace(page, 14);
+        addSpace(page, 12);
         page.addView(buildNoticeCard(), matchWrap());
         addSpace(page, 18);
-        TextView footer = label("0.1.7  ·  独立启动面板", SOFT, 12, false);
+        TextView footer = label("0.1.8  ·  独立设置与启动面板", SOFT, 12, false);
         footer.setGravity(Gravity.CENTER);
         page.addView(footer, matchWrap());
         return scroll;
+    }
+
+    private View buildHero() {
+        LinearLayout hero = card(Color.rgb(44, 35, 34), 22);
+        hero.setBackground(round(UiKit.ACCENT_SOFT, 22, 0));
+        hero.addView(label("阅读辅助 · 本机整理", ORANGE, 12, true), matchWrap());
+        addSpace(hero, 9);
+        TextView title = label("把章节，慢慢收好", TEXT, 25, true);
+        title.setMaxLines(2);
+        title.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        hero.addView(title, matchWrap());
+        addSpace(hero, 7);
+        hero.addView(label("在番茄阅读页管理任务；正文与进度留在本机。", MUTED, 13, false), matchWrap());
+        return hero;
+    }
+
+    private void addSection(LinearLayout page, String title) {
+        page.addView(UiKit.sectionTitle(this, title), matchWrap());
+        addSpace(page, 7);
     }
 
     private View buildHeader() {
@@ -115,9 +137,9 @@ public final class MainActivity extends Activity {
         titles.addView(label("阅读页辅助工具", MUTED, 11, false), matchWrap());
         row.addView(titles, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
 
-        TextView version = label("v0.1.7", ORANGE, 11, true);
-        version.setPadding(dp(10), dp(7), dp(10), dp(7));
-        version.setBackground(round(SURFACE_ALT, 100, LINE));
+        TextView version = label("v0.1.8", ORANGE, 11, true);
+        version.setPadding(dp(11), dp(7), dp(11), dp(7));
+        version.setBackground(round(UiKit.ACCENT_SOFT, 100, 0));
         row.addView(version, wrapWrap());
         return row;
     }
@@ -161,13 +183,14 @@ public final class MainActivity extends Activity {
         card.addView(label("选好后点“应用目录并打开番茄”，会返回番茄首页完成一次同步。以后导出无需打开此App；章节缓存保持不变。", MUTED, 12, false), matchWrap());
         addSpace(card, 10);
         Button choose = new Button(this); chooseDirectory = choose;
-        choose.setAllCaps(false); choose.setText("选择导出文件夹");
-        choose.setTextColor(TEXT); choose.setTextSize(14);
-        choose.setBackground(round(SURFACE_ALT, 12, LINE));
+        choose.setText("选择导出文件夹");
+        UiKit.styleButton(choose,false);
         choose.setOnClickListener(v -> chooseExportFolder());
         card.addView(choose, new LinearLayout.LayoutParams(-1, dp(48)));
         TextView reset = label("恢复默认下载目录", MUTED, 12, false); resetDirectory = reset;
-        reset.setPadding(0, dp(14), 0, dp(6)); reset.setMinHeight(dp(44));
+        reset.setPadding(dp(12),dp(8),dp(12),dp(8));reset.setMinHeight(dp(44));
+        reset.setBackground(round(SURFACE_ALT,12,0));
+        reset.setContentDescription("恢复系统默认下载目录设置");
         reset.setOnClickListener(v -> {
             setSettingsBusy(true);
             settingsIo.execute(() -> {
@@ -178,14 +201,17 @@ public final class MainActivity extends Activity {
         card.addView(reset, matchWrap());
         syncState = label(ExportSettings.syncDescription(this), MUTED, 12, false);
         syncState.setTextIsSelectable(true);
+        syncState.setPadding(dp(12),dp(10),dp(12),dp(10));
+        syncState.setMinHeight(dp(44));
         card.addView(syncState, matchWrap());
+        updateSyncAppearance();
         addSpace(card, 10);
         applyDirectory = new Button(this);
-        applyDirectory.setAllCaps(false); applyDirectory.setText("应用目录并打开番茄");
-        applyDirectory.setTextColor(TEXT); applyDirectory.setTextSize(14);
-        applyDirectory.setBackground(round(SURFACE_ALT, 12, LINE));
+        applyDirectory.setText("应用目录并打开番茄");
+        UiKit.styleButton(applyDirectory,true);
         applyDirectory.setOnClickListener(v -> {
             setSettingsBusy(true); syncState.setText("正在应用，请等待番茄确认；超时后可重新应用…");
+            updateSyncAppearance();
             java.lang.ref.WeakReference<MainActivity> owner = new java.lang.ref.WeakReference<>(this);
             DirectorySync.apply(this, message -> {
                 MainActivity current = owner.get();
@@ -194,8 +220,10 @@ public final class MainActivity extends Activity {
         });
         card.addView(applyDirectory, new LinearLayout.LayoutParams(-1, dp(48)));
         TextView diagnostics = label("查看模块进程导出诊断", MUTED, 12, false);
-        diagnostics.setPadding(0, dp(12), 0, dp(6)); diagnostics.setMinHeight(dp(44));
-        diagnostics.setOnClickListener(v -> ExportDiagnostics.dialog(this).show());
+        diagnostics.setPadding(dp(12),dp(8),dp(12),dp(8)); diagnostics.setMinHeight(dp(44));
+        diagnostics.setBackground(round(SURFACE_ALT,12,0));
+        diagnostics.setContentDescription("查看或复制本机模块导出诊断");
+        diagnostics.setOnClickListener(v -> showDiagnostics());
         card.addView(diagnostics, matchWrap());
         return card;
     }
@@ -225,9 +253,10 @@ public final class MainActivity extends Activity {
 
     private void setSettingsBusy(boolean value) {
         settingsBusy = value;
-        if (chooseDirectory != null) chooseDirectory.setEnabled(!value);
-        if (resetDirectory != null) resetDirectory.setEnabled(!value);
-        if (applyDirectory != null) applyDirectory.setEnabled(!value);
+        if (chooseDirectory != null) { chooseDirectory.setEnabled(!value); chooseDirectory.setAlpha(value?.62f:1f); }
+        if (resetDirectory != null) { resetDirectory.setEnabled(!value); resetDirectory.setAlpha(value?.62f:1f); }
+        if (applyDirectory != null) { applyDirectory.setEnabled(!value); applyDirectory.setAlpha(value?.62f:1f); }
+        if(value&&syncState!=null){syncState.setText("正在保存目录设置…");updateSyncAppearance();}
     }
     private void settingsResult(String message) {
         runOnUiThread(() -> {
@@ -235,13 +264,29 @@ public final class MainActivity extends Activity {
             setSettingsBusy(false);
             if (exportLocation != null) exportLocation.setText(ExportSettings.description(this));
             if (syncState != null) syncState.setText(message + "\n" + ExportSettings.syncDescription(this));
+            updateSyncAppearance();
             toast(message);
         });
+    }
+    private void updateSyncAppearance() {
+        if(syncState==null)return;
+        String value=syncState.getText()==null?"":syncState.getText().toString();
+        syncState.setTextColor(UiKit.statusColor(value));
+        UiKit.styleStatus(syncState,value);
+    }
+    private void showDiagnostics() {
+        android.app.AlertDialog dialog=ExportDiagnostics.dialog(this);
+        dialog.setOnShowListener(d->UiKit.styleDialog(dialog));
+        dialog.show();
+        UiKit.styleDialog(dialog);
     }
     @Override protected void onResume() {
         super.onResume();
         if (exportLocation != null) exportLocation.setText(ExportSettings.description(this));
-        if (syncState != null && !settingsBusy) syncState.setText(ExportSettings.syncDescription(this));
+        if (syncState != null && !settingsBusy) {
+            syncState.setText(ExportSettings.syncDescription(this));
+            updateSyncAppearance();
+        }
     }
     @Override protected void onDestroy() { settingsIo.shutdown(); super.onDestroy(); }
 
@@ -253,13 +298,8 @@ public final class MainActivity extends Activity {
         addSpace(card, 15);
 
         Button open = new Button(this);
-        open.setAllCaps(false);
+        UiKit.styleButton(open,true);
         open.setText("打开番茄免费小说   ›");
-        open.setTextColor(Color.rgb(37, 24, 20));
-        open.setTextSize(14);
-        open.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
-        open.setPadding(dp(14), dp(5), dp(14), dp(5));
-        open.setBackground(round(ORANGE, 13, ORANGE));
         open.setOnClickListener(v -> openTargetApp());
         card.addView(open, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, dp(50)));
@@ -345,30 +385,17 @@ public final class MainActivity extends Activity {
     }
 
     private LinearLayout card(int color, int radiusDp) {
-        LinearLayout box = new LinearLayout(this);
-        box.setOrientation(LinearLayout.VERTICAL);
-        box.setPadding(dp(16), dp(15), dp(16), dp(15));
-        box.setBackground(round(color, radiusDp, LINE));
+        LinearLayout box = UiKit.card(this);
+        box.setBackground(UiKit.shape(this,color,radiusDp,color==SURFACE?0:UiKit.OUTLINE));
         return box;
     }
 
     private GradientDrawable round(int color, int radiusDp, int stroke) {
-        GradientDrawable shape = new GradientDrawable();
-        shape.setColor(color);
-        shape.setCornerRadius(dp(radiusDp));
-        if (stroke != color) shape.setStroke(dp(1), stroke);
-        return shape;
+        return UiKit.shape(this,color,radiusDp,stroke);
     }
 
     private TextView label(String text, int color, int sizeSp, boolean bold) {
-        TextView view = new TextView(this);
-        view.setText(text);
-        view.setTextColor(color);
-        view.setTextSize(sizeSp);
-        view.setGravity(Gravity.CENTER_VERTICAL);
-        view.setIncludeFontPadding(false);
-        if (bold) view.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
-        return view;
+        return UiKit.text(this,text,sizeSp,color,bold);
     }
 
     private void addSpace(LinearLayout parent, int heightDp) {
@@ -385,6 +412,6 @@ public final class MainActivity extends Activity {
     }
 
     private int dp(int value) {
-        return Math.round(value * getResources().getDisplayMetrics().density);
+        return UiKit.dp(this,value);
     }
 }

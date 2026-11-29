@@ -10,7 +10,7 @@ signing/
 local.properties
 # Build, archives, samples and private workflow records
 build/
-.backup/
+/.backup
 analysis/
 修订/
 .publish-preview/

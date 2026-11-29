@@ -1,0 +1,20 @@
+{
+  "selfBuilt": true,
+  "version": "v0.1.8",
+  "sha256": "b922ba4a21b6ce8cbcaa22608ae0e4a36a4425ab7cff84e3c0a2dbcb7aa188da",
+  "bytes": 91132,
+  "assetPath": "release-assets/番茄下载面板_0.1.8_20261129-182202_api102.apk",
+  "buildReport": "build-report.json",
+  "buildReportVersionName": "0.1.8",
+  "buildReportVersionCode": 9,
+  "signatureCertificateSha256": "585279253695cff42289c089846e41505e77c9ee6e292e3f61f8af7937ebe0c3",
+  "verifiedSignatureSchemes": ["v2", "v3"],
+  "minSdk": 29,
+  "targetSdk": 35,
+  "xposedApi": 102,
+  "scope": ["com.dragon.read"],
+  "offlineChecks": ["ZIP", "DEX declarations", "metadata", "scope", "SDK", "launcher", "permissions/native code", "zipalign", "signature"],
+  "installed": false,
+  "runtimeVerified": false,
+  "testsRun": false
+}

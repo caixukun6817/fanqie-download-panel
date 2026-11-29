@@ -27,7 +27,7 @@ with zipfile.ZipFile(apk) as z:
     for n in names:
         if re.fullmatch(r'classes\d*\.dex',n):classes.update(descriptors(z.read(n)))
     assert classes['Ldev/dsh/fanqie/panel/ModuleMain;']=='Lio/github/libxposed/api/XposedModule;'
-    for name in ['ReaderBridge','QueueEngine','ProgressJournal','PanelController','TxtExporter','MainActivity','ExportSettings','ExportProtocol','ExportService','ExportDestination','ExportDiagnostics','DirectorySync']:
+    for name in ['ReaderBridge','QueueEngine','ProgressJournal','PanelController','TxtExporter','MainActivity','ExportSettings','ExportProtocol','ExportService','ExportDestination','ExportDiagnostics','DirectorySync','UiKit']:
         assert f'Ldev/dsh/fanqie/panel/{name};' in classes,name
     assert classes['Ldev/dsh/fanqie/panel/ExportService;']=='Landroid/app/Service;'
     assert classes['Ldev/dsh/fanqie/panel/PanelController$ContentScroll;']=='Landroid/widget/ScrollView;'
@@ -36,7 +36,7 @@ with zipfile.ZipFile(apk) as z:
     assert not any(n.startswith('lib/') for n in names),'unexpected native code'
 
 badging=(build/'badging.txt').read_text()
-assert "package: name='dev.dsh.fanqie.panel' versionCode='8' versionName='0.1.7'" in badging
+assert "package: name='dev.dsh.fanqie.panel' versionCode='9' versionName='0.1.8'" in badging
 assert "sdkVersion:'29'" in badging and "targetSdkVersion:'35'" in badging
 assert "launchable-activity: name='dev.dsh.fanqie.panel.MainActivity'" in badging
 assert 'uses-permission' not in badging
@@ -53,7 +53,7 @@ lock=root/'signing/certificate-sha256.txt'
 if lock.exists():assert lock.read_text().strip()==cert,'signing identity changed'
 else:lock.write_text(cert+'\n')
 report={'artifact':str(apk),'sha256':hashlib.sha256(apk.read_bytes()).hexdigest(),'bytes':apk.stat().st_size,
-        'versionName':'0.1.7','versionCode':8,'minSdk':29,'targetSdk':35,'xposedApi':102,
+        'versionName':'0.1.8','versionCode':9,'minSdk':29,'targetSdk':35,'xposedApi':102,
         'signatureCertificateSha256':cert,'signatureSchemesVerified':['v2','v3'],'scope':['com.dragon.read'],'embeddedApiClasses':False,
         'runtimeVerified':False,'installed':False,'testsRun':False,'checks':'ZIP, DEX declarations, metadata, scope, SDK, launcher, no permissions/native, zipalign and signature',
         'dependencies':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in pathlib.Path(os.environ['DEPS']).iterdir() if p.name in ['android.jar','framework-res-29.jar','libxposed-api-102.0.0.jar','r8.jar']}}
