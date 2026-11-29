@@ -1,0 +1,77 @@
+// Archives only dependency configurations used by the signed release and plugin classpaths.
+import groovy.json.JsonOutput
+import java.security.MessageDigest
+
+// Keep the actual plugin graph in a separate generated buildscript lockfile.
+gradle.beforeProject { project ->
+    project.buildscript.configurations.configureEach {
+        resolutionStrategy.activateDependencyLocking()
+    }
+}
+
+gradle.projectsEvaluated {
+    def root = gradle.rootProject
+    root.tasks.register('archiveBuildInputs') {
+        doLast {
+            def cache = new File(gradle.gradleUserHomeDir, 'caches/modules-2/files-2.1')
+            def target = root.file('../工具与归档/编译依赖/番茄下载面板/build-resolved')
+            def coordinates = new TreeSet<String>()
+            def collect = { configuration ->
+                if (configuration != null && configuration.canBeResolved) {
+                    configuration.incoming.resolutionResult.allComponents.each { component ->
+                        def id = component.moduleVersion
+                        if (id != null) coordinates.add("${id.group}:${id.name}:${id.version}".toString())
+                    }
+                    configuration.resolvedConfiguration.resolvedArtifacts.each { artifact ->
+                        def id = artifact.moduleVersion.id
+                        coordinates.add("${id.group}:${id.name}:${id.version}".toString())
+                    }
+                }
+            }
+            root.allprojects.each { project ->
+                project.buildscript.configurations.each { collect(it) }
+                project.configurations.findAll { it.canBeResolved && it.state != org.gradle.api.artifacts.Configuration.State.UNRESOLVED }.each { collect(it) }
+                def lock = project.file('gradle.lockfile')
+                if (lock.isFile()) {
+                    def names = new TreeSet<String>()
+                    lock.eachLine { line ->
+                        if (!line.startsWith('#') && line.contains('=')) {
+                            line.substring(line.indexOf('=') + 1).split(',').findAll { it }.each { names.add(it) }
+                        }
+                    }
+                    names.each { name -> collect(project.configurations.findByName(name)) }
+                }
+            }
+            coordinates.add('com.android.application:com.android.application.gradle.plugin:9.4.1')
+            coordinates.add('org.jetbrains.kotlin.plugin.compose:org.jetbrains.kotlin.plugin.compose.gradle.plugin:2.4.20')
+            def rows = []
+            coordinates.each { coordinate ->
+                def (group, module, version) = coordinate.split(':', 3)
+                def source = new File(cache, "${group}/${module}/${version}")
+                def output = new File(target, "${group.replace('.', '/')}/${module}/${version}")
+                if (source.isDirectory()) {
+                    source.eachFileRecurse { input ->
+                        if (input.isFile() && input.name ==~ /.*\.(jar|aar|pom|module|klib)/) {
+                            output.mkdirs()
+                            def destination = new File(output, input.name)
+                            def bytes = input.bytes
+                            def hash = MessageDigest.getInstance('SHA-256').digest(bytes).encodeHex().toString()
+                            if (destination.exists()) {
+                                assert MessageDigest.getInstance('SHA-256').digest(destination.bytes).encodeHex().toString() == hash
+                            } else destination.bytes = bytes
+                            rows.add([coordinate: coordinate, file: target.toPath().relativize(destination.toPath()).toString(), bytes: bytes.length, sha256: hash])
+                        }
+                    }
+                }
+            }
+            def report = root.file('build/build-dependency-inventory.json')
+            report.parentFile.mkdirs()
+            report.text = JsonOutput.prettyPrint(JsonOutput.toJson([configurations: 'release locks and buildscript classpaths', archiveRoot: target.absolutePath, coordinates: coordinates, files: rows])) + '\n'
+            println "ARCHIVED_BUILD_COORDINATES=${coordinates.size()}"
+            println "ARCHIVED_BUILD_FILES=${rows.size()}"
+        }
+    }
+    root.project(':app').tasks.named('assembleRelease') {
+        finalizedBy(root.tasks.named('archiveBuildInputs'))
+    }
+}

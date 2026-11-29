@@ -34,7 +34,7 @@ final class ExportDiagnostics {
     static String snapshot(){
         String process="unknown";
         try{process=token(Application.getProcessName(),120);}catch(RuntimeException ignored){}
-        StringBuilder result=new StringBuilder("模块0.1.8 · 当前进程临时诊断\nprocess=").append(process)
+        StringBuilder result=new StringBuilder("模块0.1.9 · 当前进程临时诊断\nprocess=").append(process)
                 .append("\n详细系统日志=").append(verbose?"开":"关")
                 .append("；最多24条，进程结束后清空。\n仅含版本、组件状态和连接阶段，不含书名、正文或文件路径。\n");
         synchronized(events){
@@ -42,28 +42,6 @@ final class ExportDiagnostics {
             for(String line:events)result.append('\n').append(line);
         }
         return result.toString();
-    }
-    static android.app.AlertDialog dialog(android.app.Activity activity){
-        final String report=snapshot();
-        android.widget.ScrollView scroll=new android.widget.ScrollView(activity);
-        scroll.setFillViewport(false);scroll.setClipToPadding(false);
-        scroll.setPadding(0,0,0,0);
-        android.widget.TextView text=UiKit.text(activity,report,12,UiKit.MUTED,false);
-        int padding=UiKit.dp(activity,16);
-        text.setPadding(padding,padding,padding,padding);
-        text.setTextIsSelectable(true);text.setLineSpacing(UiKit.dp(activity,3),1f);
-        text.setBackground(UiKit.shape(activity,UiKit.SURFACE_HIGH,16,0));
-        scroll.addView(text,new android.widget.ScrollView.LayoutParams(-1,-2));
-        return UiKit.dialogBuilder(activity).setTitle("模块导出诊断").setView(scroll)
-                .setPositiveButton("关闭",null)
-                .setNegativeButton("复制诊断",(dialog,which)->{
-                    try{
-                        android.content.ClipboardManager clipboard=(android.content.ClipboardManager)activity.getSystemService(Context.CLIPBOARD_SERVICE);
-                        if(clipboard!=null)clipboard.setPrimaryClip(android.content.ClipData.newPlainText("导出诊断",report));
-                    }catch(RuntimeException ignored){}
-                })
-                .setNeutralButton(verbose?"关闭详细日志":"开启详细日志",(dialog,which)->setVerbose(!verbose))
-                .create();
     }
     private static String token(String value,int max){
         if(value==null)return "unknown";

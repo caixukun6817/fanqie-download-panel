@@ -1,139 +1,143 @@
 # 第三方依赖与许可
 
-模块使用 Android 和 libxposed 提供的接口，编译工具在开发环境中单独安装。下列 API、SDK 和工具的实现或二进制均未放进仓库或模块 APK。
+0.1.9 实际链接 Kotlin、AndroidX Compose / Material 3 与 Miuix 运行库。下表来自已解析的 releaseRuntimeClasspath，不再把运行库记为仅视觉参考。原始 AAR/JAR 不作源码仓库附件；编译后的代码、资源及适用原生库随 APK 分发。
 
-这里记录用到的项目、版本、用途和许可证，方便查阅及准备编译环境。文件校验值等信息见 [THIRD_PARTY.json](THIRD_PARTY.json)。仓库附有完整的 [Apache-2.0 许可参考](licenses/Apache-2.0.txt)和 [R8 工具许可](licenses/R8-TOOL-LICENSE.txt)，原文中的版权和条款保持不变。
+完整运行库制品、POM、SHA-256、原生库来源和 NOTICE 对应关系见 [THIRD_PARTY.json](THIRD_PARTY.json)。Apache-2.0 全文保存在 [licenses/Apache-2.0.txt](licenses/Apache-2.0.txt)，MaterialKolor MIT 原文保存在 [licenses/MaterialKolor-MIT.txt](licenses/MaterialKolor-MIT.txt)，并随 APK 的 assets/licenses 收录；上游制品携带的许可和 NOTICE 原样保留。项目自身许可不覆盖依赖许可。
 
-JSON 中的 `redistributed:false` 表示没有附带该组件本体；`redistribution:allowed` 仅适用于本项目代码、接口引用和许可文本。它不代表可以直接重新打包 SDK、工具或宿主，相关二进制需要按各自许可证另行处理。
+## 随 APK 分发的运行库
 
-## libxposed API
+下表列出实际随 APK 分发的运行库、作者、版本、许可证和上游来源；完整制品哈希、POM 和 NOTICE 对应关系见 [THIRD_PARTY.json](THIRD_PARTY.json)。
 
-- 作者/权利人：libxposed项目贡献者
-- 来源：[原始项目](https://github.com/libxposed/api/tree/102.0.0)
-- 版本：102.0.0; source record commit 45e7c5cfe54725b6d828d8b7be65e22ce60c67e4
-- 许可证：Apache-2.0
-- 用途：未修改上游制品；仅编译classpath及外部框架接口，不打包API实现
-- 许可说明：本清单保留上游来源及Apache许可副本参考；若未来复制/修改/分发上游代码须保留适用版权、许可、修改说明及上游NOTICE（本地固定版本快照未发现NOTICE）。
+| 制品 | author | version | 许可 | 上游 |
+| --- | --- | --- | --- | --- |
+| `androidx.activity:activity:1.13.0` | The Android Open Source Project | 1.13.0 | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/activity#1.13.0 |
+| `androidx.activity:activity-compose:1.13.0` | The Android Open Source Project | 1.13.0 | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/activity#1.13.0 |
+| `androidx.activity:activity-ktx:1.13.0` | The Android Open Source Project | 1.13.0 | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/activity#1.13.0 |
+| `androidx.annotation:annotation-experimental:1.4.1` | The Android Open Source Project | 1.4.1 | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/annotation#1.4.1 |
+| `androidx.annotation:annotation-jvm:1.9.1` | The Android Open Source Project | 1.9.1 | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/annotation#1.9.1 |
+| `androidx.arch.core:core-common:2.2.0` | The Android Open Source Project | 2.2.0 | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/arch-core#2.2.0 |
+| `androidx.arch.core:core-runtime:2.2.0` | The Android Open Source Project | 2.2.0 | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/arch-core#2.2.0 |
+| `androidx.autofill:autofill:1.0.0` | The Android Open Source Project | 1.0.0 | Apache-2.0 | https://developer.android.com/jetpack/androidx |
+| `androidx.collection:collection-jvm:1.5.0` | The Android Open Source Project | 1.5.0 | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/collection#1.5.0 |
+| `androidx.collection:collection-ktx:1.5.0` | The Android Open Source Project | 1.5.0 | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/collection#1.5.0 |
+| `androidx.compose.animation:animation-android:1.12.0` | The Android Open Source Project | 1.12.0 | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/compose-animation#1.12.0 |
+| `androidx.compose.animation:animation-core-android:1.12.0` | The Android Open Source Project | 1.12.0 | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/compose-animation#1.12.0 |
+| `androidx.compose.foundation:foundation-android:1.12.0` | The Android Open Source Project | 1.12.0 | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/compose-foundation#1.12.0 |
+| `androidx.compose.foundation:foundation-layout-android:1.12.0` | The Android Open Source Project | 1.12.0 | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/compose-foundation#1.12.0 |
+| `androidx.compose.material:material-ripple-android:1.8.1` | The Android Open Source Project | 1.8.1 | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/compose-material#1.8.1 |
+| `androidx.compose.material3:material3-android:1.4.0` | The Android Open Source Project | 1.4.0 | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/compose-material3#1.4.0 |
+| `androidx.compose.material3:material3-window-size-class-android:1.4.0` | The Android Open Source Project | 1.4.0 | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/compose-material3#1.4.0 |
+| `androidx.compose.runtime:runtime-android:1.12.0` | The Android Open Source Project | 1.12.0 | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/compose-runtime#1.12.0 |
+| `androidx.compose.runtime:runtime-annotation-android:1.12.0` | The Android Open Source Project | 1.12.0 | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/compose-runtime#1.12.0 |
+| `androidx.compose.runtime:runtime-retain-android:1.12.0` | The Android Open Source Project | 1.12.0 | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/compose-runtime#1.12.0 |
+| `androidx.compose.runtime:runtime-saveable-android:1.12.0` | The Android Open Source Project | 1.12.0 | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/compose-runtime#1.12.0 |
+| `androidx.compose.ui:ui-android:1.12.0` | The Android Open Source Project | 1.12.0 | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/compose-ui#1.12.0 |
+| `androidx.compose.ui:ui-geometry-android:1.12.0` | The Android Open Source Project | 1.12.0 | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/compose-ui#1.12.0 |
+| `androidx.compose.ui:ui-graphics-android:1.12.0` | The Android Open Source Project | 1.12.0 | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/compose-ui#1.12.0 |
+| `androidx.compose.ui:ui-text-android:1.12.0` | The Android Open Source Project | 1.12.0 | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/compose-ui#1.12.0 |
+| `androidx.compose.ui:ui-unit-android:1.12.0` | The Android Open Source Project | 1.12.0 | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/compose-ui#1.12.0 |
+| `androidx.compose.ui:ui-util-android:1.12.0` | The Android Open Source Project | 1.12.0 | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/compose-ui#1.12.0 |
+| `androidx.concurrent:concurrent-futures:1.1.0` | The Android Open Source Project | 1.1.0 | Apache-2.0 | https://developer.android.com/topic/libraries/architecture/index.html |
+| `androidx.core:core:1.18.0` | The Android Open Source Project | 1.18.0 | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/core#1.18.0 |
+| `androidx.core:core-ktx:1.18.0` | The Android Open Source Project | 1.18.0 | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/core#1.18.0 |
+| `androidx.core:core-viewtree:1.0.0` | The Android Open Source Project | 1.0.0 | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/core#1.0.0 |
+| `androidx.customview:customview-poolingcontainer:1.0.0` | The Android Open Source Project | 1.0.0 | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/customview#1.0.0 |
+| `androidx.emoji2:emoji2:1.4.0` | The Android Open Source Project | 1.4.0 | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/emoji2#1.4.0 |
+| `androidx.graphics:graphics-path:1.0.1` | The Android Open Source Project | 1.0.1 | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/graphics#1.0.1 |
+| `androidx.interpolator:interpolator:1.0.0` | The Android Open Source Project | 1.0.0 | Apache-2.0 | https://developer.android.com/tools/extras/support-library.html |
+| `androidx.lifecycle:lifecycle-common-java8:2.11.0` | The Android Open Source Project | 2.11.0 | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/lifecycle#2.11.0 |
+| `androidx.lifecycle:lifecycle-common-jvm:2.11.0` | The Android Open Source Project | 2.11.0 | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/lifecycle#2.11.0 |
+| `androidx.lifecycle:lifecycle-livedata-core:2.11.0` | The Android Open Source Project | 2.11.0 | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/lifecycle#2.11.0 |
+| `androidx.lifecycle:lifecycle-process:2.11.0` | The Android Open Source Project | 2.11.0 | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/lifecycle#2.11.0 |
+| `androidx.lifecycle:lifecycle-runtime-android:2.11.0` | The Android Open Source Project | 2.11.0 | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/lifecycle#2.11.0 |
+| `androidx.lifecycle:lifecycle-runtime-compose-android:2.11.0` | The Android Open Source Project | 2.11.0 | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/lifecycle#2.11.0 |
+| `androidx.lifecycle:lifecycle-runtime-ktx-android:2.11.0` | The Android Open Source Project | 2.11.0 | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/lifecycle#2.11.0 |
+| `androidx.lifecycle:lifecycle-viewmodel-android:2.11.0` | The Android Open Source Project | 2.11.0 | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/lifecycle#2.11.0 |
+| `androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.0` | The Android Open Source Project | 2.11.0 | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/lifecycle#2.11.0 |
+| `androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.11.0` | The Android Open Source Project | 2.11.0 | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/lifecycle#2.11.0 |
+| `androidx.navigationevent:navigationevent-android:1.1.2` | The Android Open Source Project | 1.1.2 | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/navigationevent#1.1.2 |
+| `androidx.navigationevent:navigationevent-compose-android:1.1.2` | The Android Open Source Project | 1.1.2 | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/navigationevent#1.1.2 |
+| `androidx.profileinstaller:profileinstaller:1.4.0` | The Android Open Source Project | 1.4.0 | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/profileinstaller#1.4.0 |
+| `androidx.savedstate:savedstate-android:1.4.0` | The Android Open Source Project | 1.4.0 | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/savedstate#1.4.0 |
+| `androidx.savedstate:savedstate-compose-android:1.4.0` | The Android Open Source Project | 1.4.0 | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/savedstate#1.4.0 |
+| `androidx.savedstate:savedstate-ktx:1.4.0` | The Android Open Source Project | 1.4.0 | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/savedstate#1.4.0 |
+| `androidx.startup:startup-runtime:1.1.1` | The Android Open Source Project | 1.1.1 | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/startup#1.1.1 |
+| `androidx.tracing:tracing:1.2.0` | The Android Open Source Project | 1.2.0 | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/tracing#1.2.0 |
+| `androidx.versionedparcelable:versionedparcelable:1.1.1` | The Android Open Source Project | 1.1.1 | Apache-2.0 | https://developer.android.com/tools/extras/support-library.html |
+| `androidx.window:window:1.5.0` | The Android Open Source Project | 1.5.0 | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/window#1.5.0 |
+| `androidx.window:window-core-android:1.5.0` | The Android Open Source Project | 1.5.0 | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/window#1.5.0 |
+| `com.google.guava:listenablefuture:1.0` | Kevin Bourrillion | 1.0 | Apache-2.0 | https://github.com/google/guava |
+| `com.materialkolor:material-color-utilities-android:5.0.1` | Jordon de Hoog | 5.0.1 | MIT | https://github.com/jordond/materialkolor |
+| `dev.drewhamilton.poko:poko-annotations-jvm:0.23.1` | Drew Hamilton | 0.23.1 | Apache-2.0 | https://github.com/drewhamilton/Poko |
+| `org.jetbrains:annotations:23.0.0` | JetBrains Team | 23.0.0 | Apache-2.0 | https://github.com/JetBrains/java-annotations |
+| `org.jetbrains.compose.animation:animation-android:1.12.0` | Compose Multiplatform Team | 1.12.0 | Apache-2.0 | https://github.com/JetBrains/compose-multiplatform |
+| `org.jetbrains.compose.animation:animation-core-android:1.12.0` | Compose Multiplatform Team | 1.12.0 | Apache-2.0 | https://github.com/JetBrains/compose-multiplatform |
+| `org.jetbrains.compose.foundation:foundation-android:1.12.0` | Compose Multiplatform Team | 1.12.0 | Apache-2.0 | https://github.com/JetBrains/compose-multiplatform |
+| `org.jetbrains.compose.foundation:foundation-layout-android:1.12.0` | Compose Multiplatform Team | 1.12.0 | Apache-2.0 | https://github.com/JetBrains/compose-multiplatform |
+| `org.jetbrains.compose.runtime:runtime-android:1.12.0` | Compose Multiplatform Team | 1.12.0 | Apache-2.0 | https://github.com/JetBrains/compose-multiplatform |
+| `org.jetbrains.compose.runtime:runtime-saveable-android:1.12.0` | Compose Multiplatform Team | 1.12.0 | Apache-2.0 | https://github.com/JetBrains/compose-multiplatform |
+| `org.jetbrains.compose.ui:ui-android:1.12.0` | Compose Multiplatform Team | 1.12.0 | Apache-2.0 | https://github.com/JetBrains/compose-multiplatform |
+| `org.jetbrains.compose.ui:ui-geometry-android:1.12.0` | Compose Multiplatform Team | 1.12.0 | Apache-2.0 | https://github.com/JetBrains/compose-multiplatform |
+| `org.jetbrains.compose.ui:ui-graphics-android:1.12.0` | Compose Multiplatform Team | 1.12.0 | Apache-2.0 | https://github.com/JetBrains/compose-multiplatform |
+| `org.jetbrains.compose.ui:ui-text-android:1.12.0` | Compose Multiplatform Team | 1.12.0 | Apache-2.0 | https://github.com/JetBrains/compose-multiplatform |
+| `org.jetbrains.compose.ui:ui-unit-android:1.12.0` | Compose Multiplatform Team | 1.12.0 | Apache-2.0 | https://github.com/JetBrains/compose-multiplatform |
+| `org.jetbrains.compose.ui:ui-util-android:1.12.0` | Compose Multiplatform Team | 1.12.0 | Apache-2.0 | https://github.com/JetBrains/compose-multiplatform |
+| `org.jetbrains.kotlin:kotlin-stdlib:2.4.20` | Kotlin Team | 2.4.20 | Apache-2.0 | https://kotlinlang.org/ |
+| `org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0` | JetBrains Team | 1.9.0 | Apache-2.0 | https://github.com/Kotlin/kotlinx.coroutines |
+| `org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.9.0` | JetBrains Team | 1.9.0 | Apache-2.0 | https://github.com/Kotlin/kotlinx.coroutines |
+| `org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.7.3` | JetBrains Team | 1.7.3 | Apache-2.0 | https://github.com/Kotlin/kotlinx.serialization |
+| `org.jspecify:jspecify:1.0.0` | Kevin Bourrillion | 1.0.0 | Apache-2.0 | https://jspecify.dev/ |
+| `top.yukonga.miuix.kmp:miuix-core-android:0.9.4` | compose-miuix-ui | 0.9.4 | Apache-2.0 | https://github.com/compose-miuix-ui/miuix |
+| `top.yukonga.miuix.kmp:miuix-preference-android:0.9.4` | compose-miuix-ui | 0.9.4 | Apache-2.0 | https://github.com/compose-miuix-ui/miuix |
+| `top.yukonga.miuix.kmp:miuix-shader-android:0.9.4` | compose-miuix-ui | 0.9.4 | Apache-2.0 | https://github.com/compose-miuix-ui/miuix |
+| `top.yukonga.miuix.kmp:miuix-squircle-android:0.9.4` | compose-miuix-ui | 0.9.4 | Apache-2.0 | https://github.com/compose-miuix-ui/miuix |
+| `top.yukonga.miuix.kmp:miuix-ui-android:0.9.4` | compose-miuix-ui | 0.9.4 | Apache-2.0 | https://github.com/compose-miuix-ui/miuix |
 
-## Android API35编译桩
+上游运行库未作源码修改；Android 构建对其字节码和资源进行正常转换与合并。Miuix 0.9.4 的 API 仍由上游标记为实验性；本项目没有引入另需 API33 的 miuix-blur。AndroidX graphics-path 中的原生库属于运行依赖，具体 ABI、文件哈希和制品来源记录于清单，不作为自研 native 库。
 
-- 作者/权利人：Android Open Source Project及各组件权利人；实际制品供应链未完全确认
-- 来源：[原始项目](https://android.googlesource.com/platform/prebuilts/fullsdk/platforms)
-- 版本：内容识别API35；精确platform revision和原始下载URL未保存
-- 许可证：LicenseRef-Android-SDK-Mixed
-- 用途：未修改上游制品；android.jar仅为javac/D8编译桩与lib输入；Android及org.json实现在外部平台提供
-- 许可说明：该jar含libcore/ojluni等多来源NOTICE，不能概括为全部Apache-2.0。当前不分发；若未来分发须先补原始制品来源和对应全部条款。所列URL仅为上游参考，不是本次已证明的下载URL。
+## 外部接口与工具
 
-## Android API29资源/桩制品
+libxposed API 102.0.0 仅用于编译，运行实现由框架提供，不打包 API 类。Android 平台、JDK、Gradle、AGP、Kotlin 编译器、D8/R8、ARM AAPT2、zipalign、apksigner、Bash 和 Python 都只用于构建，不随 APK 分发。具体构建版本和来源见 [BUILDING.md](BUILDING.md) 及第三方 JSON 的工具条目。Gradle wrapper 自身若作为源码工程的一部分分发，需保留其 Apache-2.0 许可。
 
-- 作者/权利人：Android Open Source Project及各组件权利人；实际制品供应链未完全确认
-- 来源：[原始项目](https://android.googlesource.com/platform/prebuilts/sdk)
-- 版本：内容识别API29；精确revision和原始下载URL未保存
-- 许可证：LicenseRef-Android-SDK-Mixed
-- 用途：未修改上游制品；framework-res-29.jar实际含SDK29桩类及resources.arsc，仅供aapt2 -I资源引用，不复制整个jar
-- 许可说明：该jar包含多来源libcore/ojluni NOTICE，当前不分发；不得把文件名当完整来源或统一Apache许可证明。未来分发先核全部适用条款。URL仅为上游参考。
+早期 API35 桩、API29 资源制品和 D8 8.3.37 的原记录保留为历史输入；新 SDK35 r02 的完整 ZIP 不补写成历史制品的来源。SDK 和工具含多种组件许可，不统一概括为 Apache-2.0。
 
-## D8 / R8
+RxJava 由宿主提供，通过反射使用，本模块未打包其实现；宿主中的实际版本未核实。
 
-- 作者/权利人：R8 project authors及工具内各第三方权利人
-- 来源：[原始项目](https://r8.googlesource.com/r8/+/3ccc501316db4344828180e7152a4adb97522bf8)
-- 版本：8.3.37; commit 3ccc501316db4344828180e7152a4adb97522bf8
-- 许可证：BSD-3-Clause (non-library code); bundled tool dependencies retain their own licenses
-- 用途：未修改上游制品；仅运行D8编译工具；不分发r8.jar或其内部库
-- 许可说明：主体非库代码BSD三条款；工具内另含Apache/BSD/MIT/LGPL/CDDL等许可，完整工具LICENSE附作参考。若日后再分发工具，须审查其完整清单，不能仅附BSD摘要。
+## 外部接口与构建工具明细
 
-## AAPT2 / AAPT
+以下条目不作为 APK 运行库分发；这里保留每项的实际名称、作者、来源、版本和许可证，便于审阅与复现。
 
-- 作者/权利人：Android Open Source Project及各文件权利人
-- 来源：[原始项目](https://android.googlesource.com/platform/frameworks/base)
-- 版本：aapt2 2.19-debian; aapt 0.2-debian; Ubuntu package 1:14~beta1-2build3
-- 许可证：Apache-2.0; BSD and other per-file notices in distributor copyright
-- 用途：未修改上游制品；仅资源编译、链接及只读APK信息提取
-- 许可说明：当前不分发工具二进制；若以后分发，保留发行包的完整copyright/许可及适用源码义务，不能仅依据主许可。
+| 名称 | author | version | license | URL |
+| --- | --- | --- | --- | --- |
+| libxposed API | LSPosed Team | 102.0.0; source record commit 45e7c5cfe54725b6d828d8b7be65e22ce60c67e4 | Apache-2.0 | https://github.com/libxposed/api/tree/102.0.0 |
+| Android API35编译桩 | Android Open Source Project | 内容识别API35；精确platform revision和原始下载URL未保存 | LicenseRef-Android-SDK-Mixed | https://android.googlesource.com/platform/prebuilts/fullsdk/platforms |
+| Android API29资源/桩制品 | Android Open Source Project | 内容识别API29；精确revision和原始下载URL未保存 | LicenseRef-Android-SDK-Mixed | https://android.googlesource.com/platform/prebuilts/sdk |
+| D8 / R8 | R8 project | 8.3.37; commit 3ccc501316db4344828180e7152a4adb97522bf8 | BSD-3-Clause (non-library code); bundled tool dependencies retain their own licenses | https://r8.googlesource.com/r8/+/3ccc501316db4344828180e7152a4adb97522bf8 |
+| Ubuntu AAPT / historical AAPT2 | Android Open Source Project | aapt 0.2-debian, Ubuntu 1:14~beta1-2build3; aapt2 2.19-debian retained only as a historical tool | Apache-2.0; BSD and other per-file notices in distributor copyright | https://android.googlesource.com/platform/frameworks/base |
+| zipalign | Android Open Source Project | Ubuntu package 1:10.0.0+r36-1ubuntu2 | Apache-2.0 | https://android.googlesource.com/platform/build |
+| apksigner / apksig | Android Open Source Project | Ubuntu package 31.0.2-1ubuntu1; command version 0.9 | Apache-2.0 | https://android.googlesource.com/platform/tools/apksig/ |
+| OpenJDK | Oracle / OpenJDK project | OpenJDK21.0.13.1; Ubuntu 21.0.13.1+2-1~24.04.1; javac --release17 | GPL-2.0-only WITH Classpath-exception-2.0; bundled components retain their own licenses | https://github.com/openjdk/jdk21u |
+| CPython | Python Software Foundation | 3.12.15; independent /opt/python installation; original installer receipt not retained | PSF-2.0 and historical component licenses | https://www.python.org/ |
+| GNU Bash | Free Software Foundation | 5.2.21; Ubuntu 5.2.21-2ubuntu4 | GPL-3.0-or-later; component exceptions as distributed | https://www.gnu.org/software/bash/ |
+| GNU tar | Free Software Foundation | 1.35; Ubuntu 1.35+dfsg-3ubuntu0.4 | GPL-3.0-or-later; component exceptions as distributed | https://www.gnu.org/software/tar/ |
+| RxJava（外部宿主提供） | ReactiveX project | 宿主实际提供版本未单独核实；通过反射使用，非本项目已解析的打包依赖 | Apache-2.0 (upstream project); exact host distribution not audited | https://github.com/ReactiveX/RxJava |
+| Miuix UI（0.1.8历史视觉参考） | YuKongA | 3526cfe2ca0779c5a2eab99af8737a96c9a8a885 | Apache-2.0 | https://github.com/compose-miuix-ui/miuix |
+| Gradle | Upstream project | 9.7.1 | Apache-2.0; bundled dependencies have their own terms | https://services.gradle.org/distributions/gradle-9.7.1-bin.zip |
+| Android SDK Platform 37.0 | Upstream project | 37.0 revision 2; extension 22 | LicenseRef-Android-SDK-Mixed | https://dl.google.com/android/repository/platform-37.0_r02.zip |
+| Android build-tools 37 lambda stubs | Upstream project | 37.0.0 | LicenseRef-Android-SDK-Mixed | https://dl.google.com/android/repository/build-tools_r37_linux.zip |
+| ARM Android build-tools | Upstream project | 37.0.0; AOSP android-17.0.0_r1; linux-arm64 20260618 | AOSP per-component licenses; distributor archive not redistributed | https://github.com/Commit451/android-arm-build-tools/releases/tag/platform-tools-37.0.0 |
+| Android Gradle Plugin | Upstream project | 9.4.1 | Apache-2.0 | https://developer.android.com/build/releases/gradle-plugin |
+| Kotlin Compose compiler Gradle plugin | Upstream project | 2.4.20 | Apache-2.0 | https://github.com/JetBrains/kotlin/releases/tag/v2.4.20 |
+| D8 / R8 (AGP 9.4.1) | Upstream project | 9.4.24; 61dc59bf271ddb314b5e0953231bd22df0ffb17e | BSD-3-Clause for non-library code; bundled tool dependencies have separate terms | https://r8.googlesource.com/r8/+/61dc59bf271ddb314b5e0953231bd22df0ffb17e |
+| Ubuntu DEXDUMP | Ubuntu package maintainers | 14.0.0+r15-1ubuntu2 arm64 | AOSP per-component terms; Ubuntu distributor copyright | https://packages.ubuntu.com/noble/dexdump |
+| Gradle wrapper | Gradle project authors | 9.7.1 | Apache-2.0 | https://github.com/gradle/gradle/tree/v9.7.1 |
 
-## zipalign
+## MaterialKolor
 
-- 作者/权利人：Android Open Source Project及贡献者
-- 来源：[原始项目](https://android.googlesource.com/platform/build)
-- 版本：Ubuntu package 1:10.0.0+r36-1ubuntu2
-- 许可证：Apache-2.0
-- 用途：未修改上游制品；仅APK对齐和只读结构检查
-- 许可说明：当前不分发工具；未来分发须保留许可、版权和适用声明。
-
-## apksigner / apksig
-
-- 作者/权利人：Android Open Source Project及贡献者
-- 来源：[原始项目](https://android.googlesource.com/platform/tools/apksig/)
-- 版本：Ubuntu package 31.0.2-1ubuntu1; command version 0.9
-- 许可证：Apache-2.0
-- 用途：未修改上游制品；仅本地签名与签名核验
-- 许可说明：当前不分发工具、签名私钥或口令；未来分发工具须保留其许可及声明。
-
-## OpenJDK
-
-- 作者/权利人：Oracle及OpenJDK/发行版贡献者
-- 来源：[原始项目](https://github.com/openjdk/jdk21u)
-- 版本：OpenJDK21.0.13.1; Ubuntu 21.0.13.1+2-1~24.04.1; javac --release17
-- 许可证：GPL-2.0-only WITH Classpath-exception-2.0; bundled components retain their own licenses
-- 用途：未修改上游制品；只运行java/javac/jar，不分发JDK或其运行库
-- 许可说明：当前不分发工具；未来若分发JDK须遵守发行内GPL、Classpath例外和所有组件条款。不能由构建工具的许可直接推定本项目许可。
-
-## CPython
-
-- 作者/权利人：Python Software Foundation及贡献者
-- 来源：[原始项目](https://www.python.org/)
-- 版本：3.12.15; independent /opt/python installation; original installer receipt not retained
-- 许可证：PSF-2.0 and historical component licenses
-- 用途：未修改上游制品；只运行本项目原始打包和离线检查脚本，不分发解释器
-- 许可说明：当前不分发解释器；未来分发须保留LICENSE内全部适用历史许可与声明。
-
-## GNU Bash
-
-- 作者/权利人：Free Software Foundation及贡献者
-- 来源：[原始项目](https://www.gnu.org/software/bash/)
-- 版本：5.2.21; Ubuntu 5.2.21-2ubuntu4
-- 许可证：GPL-3.0-or-later; component exceptions as distributed
-- 用途：未修改上游制品；只执行构建shell脚本，不分发shell程序
-- 许可说明：当前不分发工具；如以后分发工具，须核对并履行GPL及组件许可的源码/通知等义务。
-
-## GNU tar
-
-- 作者/权利人：Free Software Foundation及贡献者
-- 来源：[原始项目](https://www.gnu.org/software/tar/)
-- 版本：1.35; Ubuntu 1.35+dfsg-3ubuntu0.4
-- 许可证：GPL-3.0-or-later; component exceptions as distributed
-- 用途：未修改上游制品；只作本地源码备份归档，不分发tar程序
-- 许可说明：当前不分发工具；如以后分发工具，须核对并履行GPL及组件许可的源码/通知等义务。
-
-## RxJava（外部宿主提供）
-
-- 作者/权利人：RxJava Contributors
-- 来源：[原始项目](https://github.com/ReactiveX/RxJava)
-- 版本：宿主实际提供版本未单独核实；通过反射使用，非本项目已解析的打包依赖
-- 许可证：Apache-2.0 (upstream project); exact host distribution not audited
-- 用途：未修改上游制品；本模块反射调用宿主中的响应式对象，不打包RxJava实现
-- 许可说明：不分发宿主或RxJava库；上游通用许可证不能代替对宿主具体发行的审计，未来加入实际依赖时需锁定版本并核许可。
-
-## Miuix UI（视觉参考）
-
-- 作者/权利人：YuKongA（GitHub 项目主要贡献者）；其他贡献者保留各自贡献权利。
-- 来源：[Miuix 项目](https://github.com/compose-miuix-ui/miuix)，版本提交：`3526cfe2ca0779c5a2eab99af8737a96c9a8a885`（2026-11-21）。此 SHA 与用户提供快照中的 archive comment 一致，并已在上游仓库核对。
-- 许可证：该快照内 LICENSE 为 Apache-2.0。
-- 用途：只借鉴分组卡片与视觉层级；本项目以独立原生 Java 实现。没有复制/修改其源码、组件或素材，也未引入 Miuix 依赖。
-- 分发状态：不随本项目源码或 APK 分发该项目的源码、库或素材。
+MaterialKolor 5.0.1，Copyright (c) 2025 Jordon de Hoog，MIT License。完整许可来自上游 5.0.1 标签的 [LICENSE](https://github.com/jordond/MaterialKolor/blob/5.0.1/LICENSE)，随 APK 保留。
 
 ## 番茄与小说内容
 
-番茄免费小说是独立的专有应用。本模块只引用兼容性所需的类名、方法名和正常阅读会话，不包含宿主 APK、反编译源码、第三方下载器代码、小说正文或章节缓存。
+番茄免费小说是独立的专有应用。本模块只引用互操作所需的名称和正常阅读会话，不包含宿主 APK、反编译源码、第三方下载器代码、小说正文或章节缓存。项目代码许可不授予宿主软件、商标或小说内容的权利。
 
-模块的代码许可证不包含宿主软件、商标或小说内容的授权。
-
-## 尚未补齐的记录
-
-- Android API35与API29编译输入缺少原始下载URL、commit和精确SDK revision；现有SDK35 ZIP不完整，不能用来确认r02。
-- SDK、工具及其内部依赖不随本项目分发；另行分发前需要核对对应组件的全部许可证和声明。
-- RxJava来自番茄运行时，具体版本尚未确认；上游通用许可不代表宿主整体发行许可。
-
-两个 Android SDK 输入包含多来源 NOTICE，不能统一写成 Apache-2.0。上面列出的 Android 项目地址用于查阅源码，不是已经确认的二进制下载地址。
-
-项目原创部分采用 [Apache-2.0](LICENSE)，Copyright 2026 caixukun6817，版权说明见 [NOTICE](NOTICE)。
+原创部分采用 [Apache-2.0](LICENSE)，Copyright 2026 caixukun6817；项目版权说明见 [NOTICE](NOTICE)。

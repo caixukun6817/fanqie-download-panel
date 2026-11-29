@@ -6,6 +6,11 @@ This is an independent, unofficial module. References to Android, libxposed,
 LSPosed, the host application, and other projects identify interoperability
 only and do not imply affiliation, certification, or endorsement.
 
-Third-party attribution, tool use, and license references are described in
-THIRD_PARTY_NOTICES.md. External SDKs, build tools, host software and novel
-content are not distributed as part of the project source or APK.
+Third-party runtime libraries include AndroidX Compose and Material 3,
+Miuix, Kotlin, kotlinx.coroutines and MaterialKolor. Their code and resources
+are linked into the APK under their respective licenses. Full attribution,
+applicable upstream notices and license texts are included in the APK assets
+and documented in THIRD_PARTY_NOTICES.md and THIRD_PARTY.json.
+
+External SDKs, build tools, host software and novel content are not distributed
+as part of the project source or APK. The libxposed API is compile-only.
