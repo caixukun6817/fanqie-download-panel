@@ -14,7 +14,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 /** Display preference only. Never reads host tasks, export locations or framework configuration. */
 public final class ThemePreferences {
     public static final String MATERIAL = "material", MIUIX = "miuix";
-    public static final Uri URI = Uri.parse("content://dev.dsh.fanqie.panel.theme/theme");
+    public static final Uri URI = Uri.parse("content://" + ExportProtocol.MODULE + ".theme/theme");
     static final String COLUMN = "mode";
     private static final String PREFS = "panel_appearance_v1", HOST_CACHE = "panel_appearance_cache_v1";
     private static final Object SAVE_LOCK = new Object();

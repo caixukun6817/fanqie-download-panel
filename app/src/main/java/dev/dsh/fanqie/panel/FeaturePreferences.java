@@ -20,7 +20,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 public final class FeaturePreferences {
     public static final String DOWNLOAD_PANEL = "download_panel";
     public static final String LOCAL_MEMBERSHIP = "local_membership";
-    public static final Uri URI = Uri.parse("content://dev.dsh.fanqie.panel.features/features");
+    public static final Uri URI = Uri.parse("content://" + ExportProtocol.MODULE + ".features/features");
     static final String KEY = "key", ENABLED = "enabled";
     private static final String PREFS = "panel_features_v1";
     private static final Object SAVE_LOCK = new Object();

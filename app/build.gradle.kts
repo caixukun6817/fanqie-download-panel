@@ -13,11 +13,11 @@ android {
     buildToolsVersion = "37.0.0"
 
     defaultConfig {
-        applicationId = "dev.dsh.fanqie.panel"
+        applicationId = "io.github.caixukun6817.fanqieassistant"
         minSdk = 29
         targetSdk = 35
-        versionCode = 18
-        versionName = "0.2.7"
+        versionCode = 19
+        versionName = "0.2.8"
     }
 
     compileOptions {

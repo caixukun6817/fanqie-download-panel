@@ -2,15 +2,37 @@
 
 ## 当前版本与已有结果
 
-当前项目名称为“番茄助手”，版本 **0.2.7 / versionCode 18**，包名为 `dev.dsh.fanqie.panel`。界面使用 Kotlin / Jetpack Compose，下载、缓存、目录同步和 Modern API 102 Hook 主要使用 Java 实现。
+当前项目名称为“番茄助手”，版本 **0.2.8 / versionCode 19**，Android 应用 ID 为 `io.github.caixukun6817.fanqieassistant`。内部 namespace 与 Java/Kotlin 源码包名仍为 `dev.dsh.fanqie.panel`；应用 ID、Provider authority 和 Intent 通信身份变化不要求将源码类路径一同改名。界面使用 Kotlin / Jetpack Compose，下载、缓存、目录同步和 Modern API 102 Hook 主要使用 Java 实现。
 
-0.2.7 已在维护者的 Ubuntu / Linux ARM64 环境中完成 release 离线编译，以及应用名称、原签名 v2/v3、zipalign、版本、SDK、API 102 元数据、组件和依赖许可检查。安装包为 26,511,268 字节，SHA-256：
+**0.2.8 已在维护者的 Ubuntu / Linux ARM64 环境中完成 release 离线编译与安装包检查。** 新应用 ID、组件 authority、版本与 SDK、API 102 元数据、ZIP CRC、DEX、双主题、zipalign 和原证书 v2/v3 检查通过；82 项运行库、56 份上游许可和四种 ABI 原生库的来源匹配检查通过。
+
+安装包为 **26,511,324 字节**，SHA-256：
+
+```text
+3004ee3e465541d82ead3b106fe10747e99c40d8fe7f150147ba76acbffb54a6
+```
+
+沿用原签名证书，其 SHA-256 为：
+
+```text
+585279253695cff42289c089846e41505e77c9ee6e292e3f61f8af7937ebe0c3
+```
+
+详细记录见[0.2.8 构建记录](release/build-proof-v0.2.8.json)。尚未安装或启动新版，未重新执行既有 JVM 用例，也未进行新包名并存、目录授权或真机功能、UI、性能测试；实际框架及运行时 API 仍未核验。
+
+新应用 ID 会被 Android 视为独立应用，沿用原签名也不能直接覆盖旧包名版本。旧模块 App 的功能开关、主题、目录草稿和自身 SAF 授权不会自动复制到新应用。
+
+宿主 `com.dragon.read` 私有的队列、缓存、主题回退缓存、已应用目录和 READY 标记不因模块 applicationId 改变而自动清空。宿主已有授权是否继续有效取决于系统和目录提供方，尚未真机验证；迁移仍需在新模块重新应用目录并确认授权，只启用一个模块后重启宿主。
+
+### 历史构建：0.2.7
+
+旧包名 `dev.dsh.fanqie.panel` 的 0.2.7 已在维护者的 Ubuntu / Linux ARM64 环境中完成 release 离线编译，以及应用名称、原签名 v2/v3、zipalign、版本、SDK、API 102 元数据、组件和依赖许可检查。旧版安装包为 26,511,268 字节，SHA-256：
 
 ```text
 894ac02f72d09cb5503978004f2c8496447789d2fe4922a8e4740882b08a9a1c
 ```
 
-开发和编译使用 AI 辅助。以上结果来自实际构建与安装包检查，未进行真机安装、名称显示、覆盖升级或功能测试，也不代表其他环境已经可以离线或逐字节复现。
+开发和编译使用 AI 辅助。以上结果只对应 0.2.7，不能用于确认 0.2.8 的应用身份、签名或功能。0.2.7 未进行真机安装、名称显示、覆盖升级或功能测试，也不代表其他环境已经可以离线或逐字节复现。
 
 ## 工具链与依赖
 
@@ -72,7 +94,7 @@ gradle wrapper --gradle-version 9.7.1
 
 该步骤在本机生成缺少的 wrapper JAR，之后才可改用 `./gradlew --no-daemon :app:assembleDebug`等命令；wrapper 使用的版本和校验值仍需与工程配置一致。
 
-标准输出分别位于 `app/build/outputs/apk/debug/`和 `app/build/outputs/apk/release/`。上述是工程任务入口，不是已经完成全新环境复现的保证。自行签名的安装包通常不能直接覆盖原签名版本；更换安装方式可能影响已有配置和数据。
+标准输出分别位于 `app/build/outputs/apk/debug/`和 `app/build/outputs/apk/release/`。上述是工程任务入口，不是已经完成全新环境复现的保证。自行签名的同包名安装包通常不能直接覆盖原签名版本。0.2.8 与旧版的应用 ID 不同，无论是否沿用原签名都属于独立安装；迁移时保留旧版数据，在新模块重新设置目录授权和开关，只启用一个模块后重启宿主。
 
 ## 维护者发布构建
 
@@ -96,7 +118,7 @@ bash build.sh
 - 会员日期与副本：25/25，直接编译实际值逻辑；覆盖三类日期、动态剩余秒、2038 年后的 long、原模型/列表不变、元数据保留、缺项及异常边界。
 - 历史兼容对照：0.2.5 配置 18/18；0.2.4 负对照成功编译并执行，通知失败撤回保存、查询失败不恢复两项指定回归得到确认。
 
-**这些结果属于 0.2.6 及对应历史源码；0.2.7 更名未改变相关业务源码，未重新执行这些用例。**
+**这些结果属于 0.2.6 及对应历史源码；0.2.7 更名和 0.2.8 应用身份调整均未重新执行这些用例，不能视为新包名验证。**
 
 公开源码包含 `scripts/check_feature_preferences.py`、`scripts/check_local_membership.py`及 `tests/`下的夹具，需要 Python 3、`javac`及`java`，以 Java 17 字节码目标编译。配置检查脚本默认使用的 0.2.4 历史源码归档不随仓库分发；复现这项负对照检查必须另行准备 **0.2.4 配置源码或归档**，再用 `--baseline`显式指定源文件、工程目录或归档。额外的 0.2.5 兼容对照也需相应历史源码，通过 `--compatibility-source`指定。新克隆的仓库不能直接复现这些历史对照，缺少归档不属于逻辑回归。
 

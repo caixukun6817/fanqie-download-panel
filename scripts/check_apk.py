@@ -65,18 +65,20 @@ for item in native:
     item['upstreamSha256']=provenance[item['path']]['sha256']
 
 badging=(build/'badging.txt').read_text()
-assert "package: name='dev.dsh.fanqie.panel' versionCode='18' versionName='0.2.7'" in badging
+assert "package: name='io.github.caixukun6817.fanqieassistant' versionCode='19' versionName='0.2.8'" in badging
 assert "application-label:'番茄助手'" in badging,'application name differs'
 assert "sdkVersion:'29'" in badging and "targetSdkVersion:'35'" in badging
 assert "launchable-activity: name='dev.dsh.fanqie.panel.MainActivity'" in badging
 assert 'application-debuggable' not in badging,'release must not be debuggable'
 permissions=re.findall(r"uses-permission(?:-[^:]*)?: name='([^']+)'",badging)
-assert set(permissions)<={'dev.dsh.fanqie.panel.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION','android.permission.VIBRATE'},'unreviewed permissions: '+str(permissions)
+assert set(permissions)<={'io.github.caixukun6817.fanqieassistant.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION','android.permission.VIBRATE'},'unreviewed permissions: '+str(permissions)
 manifest=(build/'manifest.txt').read_text()
-assert 'dev.dsh.fanqie.panel.ExportService' in manifest or '.ExportService' in manifest
+assert 'dev.dsh.fanqie.panel.ExportService' in manifest
 assert 'ExportActivity' not in manifest and manifest.count('E: service ')==1
-assert manifest.count('E: provider ')==2 and 'ThemeProvider' in manifest and 'FeatureProvider' in manifest
-assert 'dev.dsh.fanqie.panel.theme' in manifest and 'dev.dsh.fanqie.panel.features' in manifest
+assert manifest.count('E: provider ')==2 and 'dev.dsh.fanqie.panel.ThemeProvider' in manifest and 'dev.dsh.fanqie.panel.FeatureProvider' in manifest
+assert 'io.github.caixukun6817.fanqieassistant.theme' in manifest and 'io.github.caixukun6817.fanqieassistant.features' in manifest
+assert 'dev.dsh.fanqie.panel.theme' not in manifest and 'dev.dsh.fanqie.panel.features' not in manifest
+assert 'io.github.caixukun6817.fanqieassistant.MainActivity' not in manifest and 'io.github.caixukun6817.fanqieassistant.ExportService' not in manifest
 assert 'E: receiver ' not in manifest
 assert 'androidx.startup.InitializationProvider' not in manifest
 sign=(build/'signature.txt').read_text()
@@ -88,7 +90,8 @@ assert lock.is_file() and lock.read_text().strip()==cert,'original signing ident
 locks=[p for p in [root/'gradle.lockfile',root/'buildscript-gradle.lockfile',root/'app/buildscript-gradle.lockfile',root/'app/gradle.lockfile'] if p.is_file()]
 assert locks,'resolved Gradle dependency lock is missing'
 report={'artifact':str(apk),'sha256':digest(apk),'bytes':apk.stat().st_size,
-        'appName':'番茄助手','versionName':'0.2.7','versionCode':18,'compileSdk':37,'minSdk':29,'targetSdk':35,'xposedApi':102,
+        'appName':'番茄助手','applicationId':'io.github.caixukun6817.fanqieassistant','namespace':'dev.dsh.fanqie.panel',
+        'versionName':'0.2.8','versionCode':19,'compileSdk':37,'minSdk':29,'targetSdk':35,'xposedApi':102,
         'signatureCertificateSha256':cert,'signatureSchemesVerified':['v2','v3'],'scope':['com.dragon.read'],
         'embeddedApiClasses':False,'themes':['material','miuix'],'defaultTheme':'material',
         'dexFiles':dex_names,'classes':len(classes),'nativeLibraries':native,'usesPermissions':permissions,

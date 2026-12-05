@@ -1,6 +1,6 @@
 # 番茄助手：第三方依赖与许可
 
-番茄助手 0.2.7 实际链接 Kotlin、AndroidX Compose / Material 3 与 Miuix 运行库，共 82 个 `releaseRuntimeClasspath` 制品。依赖版本与 0.1.9 首次解析的基线一致，原始来源记录继续保留。编译后的代码、资源及适用原生库随 APK 分发；原始 AAR/JAR 不作为源码仓库附件。
+番茄助手 0.2.8 实际链接 Kotlin、AndroidX Compose / Material 3 与 Miuix 运行库，共 82 个 `releaseRuntimeClasspath` 制品。依赖版本与 0.1.9 首次解析的基线一致，原始来源记录继续保留。编译后的代码、资源及适用原生库随 APK 分发；原始 AAR/JAR 不作为源码仓库附件。
 
 完整制品、POM、SHA-256、原生库来源和声明对应关系见 [THIRD_PARTY.json](THIRD_PARTY.json)。Apache-2.0 全文见 [Apache-2.0.txt](licenses/Apache-2.0.txt)，MaterialKolor MIT 原文见 [MaterialKolor-MIT.txt](licenses/MaterialKolor-MIT.txt)。APK 的 `assets/licenses/` 保留这两份全文及 56 份上游原始许可声明，汇总署名见 `assets/THIRD_PARTY_NOTICES.txt`。项目自身许可不覆盖依赖许可。
 

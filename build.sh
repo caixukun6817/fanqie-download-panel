@@ -53,7 +53,7 @@ if [ ! -s "$SOURCE_APK" ]; then
     printf '%s\n' 'Gradle未生成预期release安装包。' >&2
     exit 1
 fi
-STAGED_APK="$BUILD/番茄助手_0.2.7_${STAMP}_api102.apk"
+STAGED_APK="$BUILD/番茄助手_0.2.8_${STAMP}_api102.apk"
 cp "$SOURCE_APK" "$STAGED_APK"
 apksigner verify --verbose --print-certs "$STAGED_APK" > "$BUILD/signature.txt"
 apksigner verify --verbose --print-certs --min-sdk-version 24 --max-sdk-version 27 "$STAGED_APK" > "$BUILD/signature-v2.txt"

@@ -29,7 +29,7 @@ public final class ThemeProvider extends ContentProvider {
     }
     @Override public String getType(Uri uri) {
         requireTheme(uri);
-        return "vnd.android.cursor.item/vnd.dev.dsh.fanqie.panel.theme";
+        return "vnd.android.cursor.item/vnd." + ExportProtocol.MODULE + ".theme";
     }
     @Override public Uri insert(Uri uri, ContentValues values) { throw readOnly(); }
     @Override public int update(Uri uri, ContentValues values, String selection, String[] selectionArgs) { throw readOnly(); }

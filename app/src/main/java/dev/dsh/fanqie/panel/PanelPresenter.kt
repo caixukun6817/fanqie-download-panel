@@ -389,7 +389,7 @@ class PanelPresenter {
             val a = owner.get() ?: return
             setOverlay(null)
             try {
-                a.startActivity(Intent().setClassName(ExportProtocol.MODULE, ExportProtocol.MODULE + ".MainActivity")
+                a.startActivity(Intent().setClassName(ExportProtocol.MODULE, ExportProtocol.ACTIVITY)
                     .putExtra("show_features", features))
             } catch (_: Exception) {
                 showResult("无法打开模块设置，请从模块独立入口进入")

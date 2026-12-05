@@ -617,5 +617,5 @@ public final class FeaturePreferencesHarness {
 }
 
 /** Only application constants/logging are stubbed; FeaturePreferences itself is copied byte-for-byte. */
-final class ExportProtocol { static final String MODULE = "dev.dsh.fanqie.panel"; }
+final class ExportProtocol { static final String MODULE = "io.github.caixukun6817.fanqieassistant"; }
 final class ExportDiagnostics { static void event(String name, String detail) {} }

@@ -251,7 +251,7 @@ final class HostSettingsEntry {
         }
         private static void open(Activity activity) {
             try {
-                Intent intent = new Intent().setComponent(new ComponentName("dev.dsh.fanqie.panel", "dev.dsh.fanqie.panel.MainActivity"));
+                Intent intent = new Intent().setComponent(new ComponentName(ExportProtocol.MODULE, ExportProtocol.ACTIVITY));
                 intent.putExtra("show_features", true);
                 intent.putExtra("from_host_settings", true);
                 activity.startActivity(intent);

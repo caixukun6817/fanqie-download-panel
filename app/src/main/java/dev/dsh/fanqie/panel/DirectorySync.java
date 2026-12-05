@@ -22,7 +22,7 @@ import java.util.concurrent.Executors;
 /** One user-initiated settings handoff. Normal exports never reference this channel. */
 final class DirectorySync {
     interface Callback {void done(String message);}
-    private static final String EXTRA="dev.dsh.fanqie.panel.DIRECTORY_HANDOFF_V1",
+    private static final String EXTRA=ExportProtocol.MODULE+".DIRECTORY_HANDOFF_V1",
             ID="session",ENDPOINT="endpoint",TREE="tree",MODES="modes",DEFAULT="default",
             REVISION="revision",EPOCH="epoch",DEADLINE="deadline";
     private static final int VERSION=1,REQUEST=1,CONFIG=2,ACK=3,ERROR=4;

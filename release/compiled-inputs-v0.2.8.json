@@ -1,0 +1,430 @@
+{
+  "version": "v0.2.8",
+  "purpose": "SHA-256 of module source, resources, dependency locks and Gradle configuration captured before the release build and unchanged at publication. External toolchains and private signing inputs are not included. This is not proof of reproducible binary equivalence.",
+  "files": [
+    {
+      "path": "app/build.gradle.kts",
+      "sha256": "9b332634d7bac23126bd01a0d0ec4708eeda2d52bb1fb83a43b86d9df9afc1c5"
+    },
+    {
+      "path": "app/buildscript-gradle.lockfile",
+      "sha256": "8b30b614f19c3b6f43575c7fd28704ff2167606e52ea6940d88ea5fb9acd0110"
+    },
+    {
+      "path": "app/gradle.lockfile",
+      "sha256": "1c040acce6ec53920c9ae4fa6167bb4376804dd6bb0c430927f0f8a4b7c3d3a3"
+    },
+    {
+      "path": "app/src/main/AndroidManifest.xml",
+      "sha256": "993601384f219f41a0bd6dabc19b0fd99843fd2d05239a9bf4af50c6d02126a2"
+    },
+    {
+      "path": "app/src/main/assets/THIRD_PARTY_NOTICES.txt",
+      "sha256": "066941120df97d651c164424952016c251aa901549a738603da960750ad42c12"
+    },
+    {
+      "path": "app/src/main/assets/licenses/Apache-2.0.txt",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "path": "app/src/main/assets/licenses/MaterialKolor-MIT.txt",
+      "sha256": "8c6e9406804f46a424c033510a28d02c64a0d94862a27c71af231a91cc1504d3"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/androidx.activity_activity-compose_1.13.0__META-INF_androidx_activity_activity-compose_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/androidx.activity_activity-ktx_1.13.0__META-INF_androidx_activity_activity-ktx_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/androidx.activity_activity_1.13.0__META-INF_androidx_activity_activity_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/androidx.annotation_annotation-jvm_1.9.1__META-INF_androidx_annotation_annotation_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/androidx.collection_collection-jvm_1.5.0__META-INF_androidx_collection_collection_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/androidx.collection_collection-ktx_1.5.0__META-INF_androidx_collection_collection-ktx_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/androidx.compose.animation_animation-android_1.12.0__META-INF_androidx_compose_animation_animation_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/androidx.compose.animation_animation-core-android_1.12.0__META-INF_androidx_compose_animation_animation-core_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/androidx.compose.foundation_foundation-android_1.12.0__META-INF_androidx_compose_foundation_foundation_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/androidx.compose.foundation_foundation-layout-android_1.12.0__META-INF_androidx_compose_foundation_foundation-layout_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/androidx.compose.material3_material3-android_1.4.0__META-INF_androidx_compose_material3_material3_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/androidx.compose.material3_material3-window-size-class-android_1.4.0__META-INF_androidx_compose_material3_material3-window-size-class_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/androidx.compose.material_material-ripple-android_1.8.1__META-INF_androidx_compose_material_material-ripple_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/androidx.compose.runtime_runtime-android_1.12.0__META-INF_androidx_compose_runtime_runtime_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/androidx.compose.runtime_runtime-annotation-android_1.12.0__META-INF_androidx_compose_runtime_runtime-annotation_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/androidx.compose.runtime_runtime-retain-android_1.12.0__META-INF_androidx_compose_runtime_runtime-retain_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/androidx.compose.runtime_runtime-saveable-android_1.12.0__META-INF_androidx_compose_runtime_runtime-saveable_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/androidx.compose.ui_ui-android_1.12.0__META-INF_androidx_compose_ui_ui_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/androidx.compose.ui_ui-geometry-android_1.12.0__META-INF_androidx_compose_ui_ui-geometry_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/androidx.compose.ui_ui-graphics-android_1.12.0__META-INF_androidx_compose_ui_ui-graphics_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/androidx.compose.ui_ui-text-android_1.12.0__META-INF_androidx_compose_ui_ui-text_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/androidx.compose.ui_ui-unit-android_1.12.0__META-INF_androidx_compose_ui_ui-unit_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/androidx.compose.ui_ui-util-android_1.12.0__META-INF_androidx_compose_ui_ui-util_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/androidx.core_core-ktx_1.18.0__META-INF_androidx_core_core-ktx_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/androidx.core_core-viewtree_1.0.0__META-INF_androidx_core_core-viewtree_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/androidx.core_core_1.18.0__META-INF_androidx_core_core_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/androidx.lifecycle_lifecycle-common-java8_2.11.0__META-INF_androidx_lifecycle_lifecycle-common-java8_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/androidx.lifecycle_lifecycle-common-jvm_2.11.0__META-INF_androidx_lifecycle_lifecycle-common_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/androidx.lifecycle_lifecycle-livedata-core_2.11.0__META-INF_androidx_lifecycle_lifecycle-livedata-core_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/androidx.lifecycle_lifecycle-process_2.11.0__META-INF_androidx_lifecycle_lifecycle-process_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/androidx.lifecycle_lifecycle-runtime-android_2.11.0__META-INF_androidx_lifecycle_lifecycle-runtime_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/androidx.lifecycle_lifecycle-runtime-compose-android_2.11.0__META-INF_androidx_lifecycle_lifecycle-runtime-compose_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/androidx.lifecycle_lifecycle-runtime-ktx-android_2.11.0__META-INF_androidx_lifecycle_lifecycle-runtime-ktx_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/androidx.lifecycle_lifecycle-viewmodel-android_2.11.0__META-INF_androidx_lifecycle_lifecycle-viewmodel_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/androidx.lifecycle_lifecycle-viewmodel-ktx_2.11.0__META-INF_androidx_lifecycle_lifecycle-viewmodel-ktx_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/androidx.lifecycle_lifecycle-viewmodel-savedstate-android_2.11.0__META-INF_androidx_lifecycle_lifecycle-viewmodel-savedstate_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/androidx.navigationevent_navigationevent-android_1.1.2__META-INF_androidx_navigationevent_navigationevent_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/androidx.navigationevent_navigationevent-compose-android_1.1.2__META-INF_androidx_navigationevent_navigationevent-compose_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/androidx.profileinstaller_profileinstaller_1.4.0__META-INF_androidx_profileinstaller_profileinstaller_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/androidx.savedstate_savedstate-android_1.4.0__META-INF_androidx_savedstate_savedstate_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/androidx.savedstate_savedstate-compose-android_1.4.0__META-INF_androidx_savedstate_savedstate-compose_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/androidx.savedstate_savedstate-ktx_1.4.0__META-INF_androidx_savedstate_savedstate-ktx_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/androidx.window_window-core-android_1.5.0__META-INF_androidx_window_window-core_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/androidx.window_window_1.5.0__META-INF_androidx_window_window_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/org.jetbrains.compose.animation_animation-android_1.12.0__META-INF_org_jetbrains_compose_animation_animation_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/org.jetbrains.compose.animation_animation-core-android_1.12.0__META-INF_org_jetbrains_compose_animation_animation-core_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/org.jetbrains.compose.foundation_foundation-android_1.12.0__META-INF_org_jetbrains_compose_foundation_foundation_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/org.jetbrains.compose.foundation_foundation-layout-android_1.12.0__META-INF_org_jetbrains_compose_foundation_foundation-layout_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/org.jetbrains.compose.runtime_runtime-android_1.12.0__META-INF_org_jetbrains_compose_runtime_runtime_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/org.jetbrains.compose.runtime_runtime-saveable-android_1.12.0__META-INF_org_jetbrains_compose_runtime_runtime-saveable_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/org.jetbrains.compose.ui_ui-android_1.12.0__META-INF_org_jetbrains_compose_ui_ui_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/org.jetbrains.compose.ui_ui-geometry-android_1.12.0__META-INF_org_jetbrains_compose_ui_ui-geometry_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/org.jetbrains.compose.ui_ui-graphics-android_1.12.0__META-INF_org_jetbrains_compose_ui_ui-graphics_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/org.jetbrains.compose.ui_ui-text-android_1.12.0__META-INF_org_jetbrains_compose_ui_ui-text_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/org.jetbrains.compose.ui_ui-unit-android_1.12.0__META-INF_org_jetbrains_compose_ui_ui-unit_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/assets/licenses/upstream/org.jetbrains.compose.ui_ui-util-android_1.12.0__META-INF_org_jetbrains_compose_ui_ui-util_LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "app/src/main/java/dev/dsh/fanqie/panel/ComposeWindow.kt",
+      "sha256": "5dcc13e3d31403dd46144a79cc759474894d41241ce54e358a77cd9a1877bccb"
+    },
+    {
+      "path": "app/src/main/java/dev/dsh/fanqie/panel/DirectorySync.java",
+      "sha256": "e9fc686840aa451d6b56b8c03177650b7ffdb48762d1d28059a6a6b6c7b79f19"
+    },
+    {
+      "path": "app/src/main/java/dev/dsh/fanqie/panel/ExportDestination.java",
+      "sha256": "c624d0895e92a7b12a980c31b594878f50884375ae4603f875c68fed9aef3e50"
+    },
+    {
+      "path": "app/src/main/java/dev/dsh/fanqie/panel/ExportDiagnostics.java",
+      "sha256": "046e1cefdf2ebd321738425d2cdba775b06d63ecc1734a5cac91f6afadab015a"
+    },
+    {
+      "path": "app/src/main/java/dev/dsh/fanqie/panel/ExportProtocol.java",
+      "sha256": "2cdb999b322cb50de2c9302334aca51bbcfb118ad6d86af6e2605293bf1a8a0c"
+    },
+    {
+      "path": "app/src/main/java/dev/dsh/fanqie/panel/ExportService.java",
+      "sha256": "c38655f84941e7d9261a897e09cb0644a85b037fe74b4e3f34373a9e93869b0d"
+    },
+    {
+      "path": "app/src/main/java/dev/dsh/fanqie/panel/ExportSettings.java",
+      "sha256": "bbd7093c5d0aa5d1075f1c7f41d1a2a18c0f371a084789530dbaa6d7ff9e4781"
+    },
+    {
+      "path": "app/src/main/java/dev/dsh/fanqie/panel/FeaturePreferences.java",
+      "sha256": "52c0eadf36f33ffe6dcdd10153dc022b0f1b21b304301beed162fdc627087fd3"
+    },
+    {
+      "path": "app/src/main/java/dev/dsh/fanqie/panel/FeatureProvider.java",
+      "sha256": "8b4d8384c6020553648bcf1057e3d52981d8592cba06491a72aeea52ad1963bc"
+    },
+    {
+      "path": "app/src/main/java/dev/dsh/fanqie/panel/HostCompatibility.java",
+      "sha256": "3f9e8ae32622f29e6931893fcfd10b6dcaf08f337154d4f2b8e01144638af646"
+    },
+    {
+      "path": "app/src/main/java/dev/dsh/fanqie/panel/HostSettingsEntry.java",
+      "sha256": "ceb074dd71a14ead307d767b98e5fa15d563d77f6c35d31f0f78a6d06748c048"
+    },
+    {
+      "path": "app/src/main/java/dev/dsh/fanqie/panel/LauncherScreen.kt",
+      "sha256": "18420096fb768a5874b91bb4c6fe660d170797fd073ab16c495c3664e6b435e7"
+    },
+    {
+      "path": "app/src/main/java/dev/dsh/fanqie/panel/LocalMembership.java",
+      "sha256": "3851d3aa654ab5d2e721bfce84a35c0607c71bbbe76f3266b50eb7c7639c693b"
+    },
+    {
+      "path": "app/src/main/java/dev/dsh/fanqie/panel/MainActivity.java",
+      "sha256": "331ca6869e939988d8e74540415d0cdbff3ae5de9928e6ddbcba94374bb1c137"
+    },
+    {
+      "path": "app/src/main/java/dev/dsh/fanqie/panel/MembershipValues.java",
+      "sha256": "48360b4eb4bb7900eb6268e12ddb7442a98a089e451a0225a4b08cff4aec23f2"
+    },
+    {
+      "path": "app/src/main/java/dev/dsh/fanqie/panel/ModuleMain.java",
+      "sha256": "b3aad9eeb3358a1f0550fb15e3db0c8f5507ac1ea7c7593e1b980aba1828f156"
+    },
+    {
+      "path": "app/src/main/java/dev/dsh/fanqie/panel/PanelController.java",
+      "sha256": "dd3c58b8068d897c330cd389f71d26dfb8e5b55f0ed6521f1b16e2a924b37c79"
+    },
+    {
+      "path": "app/src/main/java/dev/dsh/fanqie/panel/PanelPresenter.kt",
+      "sha256": "8aaa81085527aa2178514a5ef1ec664787d23a7f2327248635f197f2c3db03ee"
+    },
+    {
+      "path": "app/src/main/java/dev/dsh/fanqie/panel/PanelScreen.kt",
+      "sha256": "9c39a8232ee869136e291751ca7a3e1aa203537960d6f5dd67511c339a017f67"
+    },
+    {
+      "path": "app/src/main/java/dev/dsh/fanqie/panel/ProgressJournal.java",
+      "sha256": "aed50575172a831d9532c16ac38e654d0bdadc3a06b188439ca06b6c17f5dcd0"
+    },
+    {
+      "path": "app/src/main/java/dev/dsh/fanqie/panel/QueueEngine.java",
+      "sha256": "cf8fba8533fc174bf26cb836357b24f5b283ff42ce3bc58b61166e9426b6e1cd"
+    },
+    {
+      "path": "app/src/main/java/dev/dsh/fanqie/panel/ReaderBridge.java",
+      "sha256": "ae009064759dabdac09d019eb1f7abe71b69ba1e2766107d3f83530e75857fea"
+    },
+    {
+      "path": "app/src/main/java/dev/dsh/fanqie/panel/ThemePreferences.java",
+      "sha256": "a597719edb380ca44d3df0ad094dc7a90bb940c2d3ae1bcc62c32b761a608cf1"
+    },
+    {
+      "path": "app/src/main/java/dev/dsh/fanqie/panel/ThemeProvider.java",
+      "sha256": "fce163b6c05c83bb39198703ea82d669d09a77fec0d15aa6aa355b93c80d2eb7"
+    },
+    {
+      "path": "app/src/main/java/dev/dsh/fanqie/panel/ThemeUi.kt",
+      "sha256": "6206569509a33e8c4942d3e63e8c7fbcf0bf22daf77287a38dfde58c04135600"
+    },
+    {
+      "path": "app/src/main/java/dev/dsh/fanqie/panel/TxtExporter.java",
+      "sha256": "cd563b4c189e5e5b93a65f105e75a5f7976da583f48e9b4779d6f7597548b7c2"
+    },
+    {
+      "path": "app/src/main/java/dev/dsh/fanqie/panel/UiKit.java",
+      "sha256": "8c02d633d9cbd4ad5fb61b7656b4596a367163d61a10da79fb3bcb09a078b3a2"
+    },
+    {
+      "path": "app/src/main/res/drawable/bg_dialog_surface.xml",
+      "sha256": "d4d3fb3370ed1e10cb1db1cf76ed651b6f829523dcf6bdd7f670709cb94bb17b"
+    },
+    {
+      "path": "app/src/main/res/drawable/ic_brand_mark.xml",
+      "sha256": "8ccf68b00fe88a23933e763273764ab985a08136936900cffc9987eea478884a"
+    },
+    {
+      "path": "app/src/main/res/drawable/ic_launcher_foreground.xml",
+      "sha256": "8ccf68b00fe88a23933e763273764ab985a08136936900cffc9987eea478884a"
+    },
+    {
+      "path": "app/src/main/res/mipmap/ic_launcher.xml",
+      "sha256": "534b078f776c638420e13773d3a691141bbdf3ebe940fdb9ce0c2a5ac2f1957a"
+    },
+    {
+      "path": "app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml",
+      "sha256": "9a34471b9bfe19187be4aae12efbfe4af1e7f90060e9ed4de0d25bf808296a6d"
+    },
+    {
+      "path": "app/src/main/res/values/colors.xml",
+      "sha256": "04a717d9e11a0e564fcd2cb0ac82c7ca1a28e2e3e3c24d15e1f4ba2b00554b89"
+    },
+    {
+      "path": "app/src/main/res/values/strings.xml",
+      "sha256": "7740945bd880e1ef2e974728dc6e0d3d1e5a4d1441484984126a95b0edd06e0e"
+    },
+    {
+      "path": "app/src/main/res/values/styles.xml",
+      "sha256": "80bcd42ee692e84b34165218fc46b5fc5afcce6523fed1b27205f70c68cb5e3e"
+    },
+    {
+      "path": "app/src/main/resources/META-INF/xposed/java_init.list",
+      "sha256": "6641e276365aeb6a039251dc7c79c96c67223e8c83f0ae11121e85a627435e54"
+    },
+    {
+      "path": "app/src/main/resources/META-INF/xposed/module.prop",
+      "sha256": "ee214e5c018a699ba261d08c7e4fb03b77ea7e3ef42c71f10238a72f496ae3ef"
+    },
+    {
+      "path": "app/src/main/resources/META-INF/xposed/scope.list",
+      "sha256": "1ee673a74a2671f98958d692bb4c3865b980e72934de1f522b1c6809646e2812"
+    },
+    {
+      "path": "build.gradle.kts",
+      "sha256": "4dc2fde8b868f7f6447f58a0a5c9e121b440c84734524b13901d1037c717d25e"
+    },
+    {
+      "path": "buildscript-gradle.lockfile",
+      "sha256": "3aa098f72451bca7395d396f65931667bbdf6c530c9a5456fe7f70711d05da47"
+    },
+    {
+      "path": "gradle/wrapper/gradle-wrapper.properties",
+      "sha256": "ddbd34fc09dd7f9f8fd07659fea56fed344f080b8e3fe15d64a9af1f0b2c606f"
+    },
+    {
+      "path": "gradle.properties",
+      "sha256": "1330c1f54743802273c8b83a2bbaffb1db0a88ddcac36ea6d9700a90792e7004"
+    },
+    {
+      "path": "settings.gradle.kts",
+      "sha256": "b39bd5d0a28f1b19a1742a102f3dfd46f1d43a561ce98c04d1de2d3c383371c9"
+    }
+  ]
+}

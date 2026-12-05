@@ -1,6 +1,6 @@
 {
-  "version": "v0.2.7",
-  "fileCount": 142,
+  "version": "v0.2.8",
+  "fileCount": 144,
   "files": [
     ".gitignore",
     "BUILDING.md",
@@ -125,7 +125,9 @@
     "licenses/R8-TOOL-LICENSE.txt",
     "release/SOURCE_FILES.json",
     "release/build-proof-v0.2.7.json",
+    "release/build-proof-v0.2.8.json",
     "release/compiled-inputs-v0.2.7.json",
+    "release/compiled-inputs-v0.2.8.json",
     "scripts/archive-build-inputs.init.gradle",
     "scripts/check_apk.py",
     "scripts/check_feature_preferences.py",
@@ -166,5 +168,5 @@
     "gradle/wrapper/gradle-wrapper.jar (regenerate with Gradle 9.7.1)",
     "dependency binaries, original host APKs, private data and local caches"
   ],
-  "scope": "Only the explicitly listed paths are updated. Other existing remote paths are preserved. Application source, resources and build configuration are unchanged from the signed v0.2.7 build; release documentation and publication metadata were updated afterward."
+  "scope": "Only the explicitly listed paths are updated; older release proofs and other existing remote files are preserved. Module source, resources and build configuration match the signed v0.2.8 build. Post-build changes are limited to release documentation and publication metadata."
 }

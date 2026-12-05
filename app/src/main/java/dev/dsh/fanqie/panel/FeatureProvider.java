@@ -34,7 +34,7 @@ public final class FeatureProvider extends ContentProvider {
     }
     @Override public String getType(Uri uri) {
         requireFeatures(uri);
-        return "vnd.android.cursor.dir/vnd.dev.dsh.fanqie.panel.feature";
+        return "vnd.android.cursor.dir/vnd." + ExportProtocol.MODULE + ".feature";
     }
     @Override public Uri insert(Uri uri, ContentValues values) { throw readOnly(); }
     @Override public int update(Uri uri, ContentValues values, String selection, String[] selectionArgs) { throw readOnly(); }

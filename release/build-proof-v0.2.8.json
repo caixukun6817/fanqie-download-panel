@@ -1,0 +1,51 @@
+{
+  "selfBuilt": true,
+  "version": "v0.2.8",
+  "sha256": "3004ee3e465541d82ead3b106fe10747e99c40d8fe7f150147ba76acbffb54a6",
+  "artifact": "release-assets/番茄助手_0.2.8_20261206-070928_api102.apk",
+  "bytes": 26511324,
+  "appName": "番茄助手",
+  "packageName": "io.github.caixukun6817.fanqieassistant",
+  "namespace": "dev.dsh.fanqie.panel",
+  "versionName": "0.2.8",
+  "versionCode": 19,
+  "buildDate": "2026-12-06",
+  "buildTimeZone": "Asia/Shanghai",
+  "signatureCertificateSha256": "585279253695cff42289c089846e41505e77c9ee6e292e3f61f8af7937ebe0c3",
+  "signatureSchemesVerified": [
+    "v2",
+    "v3"
+  ],
+  "compileSdk": 37,
+  "minSdk": 29,
+  "targetSdk": 35,
+  "xposedApi": 102,
+  "compiledInputManifest": "release/compiled-inputs-v0.2.8.json",
+  "compiledInputManifestSha256": "0790a87fbe7e4bee8f177b7db1c947d75fdfac19cb503eb856a4ce48ab617b6d",
+  "compiledInputsUnchangedSinceBuild": true,
+  "postBuildChanges": "Release documentation and publication metadata only; no module source, resources, packaged notices or dependencies were changed after the build.",
+  "thirdPartyAttributionSha256": "c5a930e0efb544d26e0970657f62a6f6e6bd6c630040db12de49a779d86ad33a",
+  "runtimeArtifacts": 82,
+  "upstreamNoticesVerified": 56,
+  "nativeBinariesMatchUpstream": true,
+  "checksCompleted": "ZIP CRC, DEX declarations, real Compose/Material3/Miuix classes, API102 metadata/scope, SDK/version/launcher, component/permission/native inventory, original certificate v2/v3, zipalign, new identity and retained component class names verified in DEX string tables",
+  "identityStringsVerified": [
+    "io.github.caixukun6817.fanqieassistant",
+    "dev.dsh.fanqie.panel.ExportService",
+    "dev.dsh.fanqie.panel.MainActivity",
+    "content://io.github.caixukun6817.fanqieassistant.features/features",
+    "content://io.github.caixukun6817.fanqieassistant.theme/theme",
+    "io.github.caixukun6817.fanqieassistant.DIRECTORY_HANDOFF_V1",
+    "io.github.caixukun6817.fanqieassistant.export.BIND"
+  ],
+  "runtimeVerified": false,
+  "installed": false,
+  "testsRunThisRelease": false,
+  "historicalLogicChecks": {
+    "version": "0.2.6",
+    "featurePreferencesPassed": 22,
+    "membershipValuesPassed": 25,
+    "rerunFor028": false,
+    "limits": "Controlled JVM fixtures only; not device, real framework, account entitlement, advertisement removal, upgrade or performance verification."
+  }
+}
