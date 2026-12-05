@@ -8,7 +8,7 @@ Android 应用 ID 改为 `io.github.caixukun6817.fanqieassistant`，版本为 0.
 
 宿主 `com.dragon.read` 私有的队列、缓存、主题回退缓存、已应用目录和 READY 标记不因模块 applicationId 变化自动清空。宿主已有授权是否继续有效由系统和目录提供方决定，不能根据保存的目录或 READY 标记保证迁移后可用；这些运行表现尚未真机验证。
 
-0.2.8 已完成 release 离线编译、原证书 v2/v3、新应用 ID、组件 authority、版本/SDK/API 102、ZIP CRC/DEX、zipalign、双主题及依赖许可检查。APK 为 **26,511,324 字节**，SHA-256 为 `3004ee3e465541d82ead3b106fe10747e99c40d8fe7f150147ba76acbffb54a6`，见[构建记录](release/build-proof-v0.2.8.json)。尚未安装或启动新版，未执行迁移、功能或其他真机测试。源码继续在原仓库维护，旧版安装包保留；准备以新应用 ID 申请 LSPosed 模块仓库收录，审核和索引结果尚未确认。历版详细改动见[更新记录](CHANGELOG.md)。
+0.2.8 已完成 release 离线编译、原证书 v2/v3、新应用 ID、组件 authority、版本/SDK/API 102、ZIP CRC/DEX、zipalign、双主题及依赖许可检查。APK 为 **26,511,324 字节**，SHA-256 为 `3004ee3e465541d82ead3b106fe10747e99c40d8fe7f150147ba76acbffb54a6`，见[构建记录](release/build-proof-v0.2.8.json)。尚未安装或启动新版，未执行迁移、功能或其他真机测试。源码继续在原仓库维护，旧版安装包保留；[收录申请 #2995](https://github.com/Xposed-Modules-Repo/submission/issues/2995)已获机器人批准，[模块分发仓库](https://github.com/Xposed-Modules-Repo/io.github.caixukun6817.fanqieassistant)已发布 0.2.8 安装包，显示名称待 GitHub 网页补填，Manager 与网站索引结果尚未确认。历版详细改动见[更新记录](CHANGELOG.md)。
 
 ## 已实现
 
@@ -74,7 +74,7 @@ Android 应用 ID 改为 `io.github.caixukun6817.fanqieassistant`，版本为 0.
 4. 检查默认/自选目录、恢复默认、冷/热启动、划掉模块 App 后的导出、超时回执、导出中切目录、进程终止及失败清理。
 5. 回归串行请求、正文与进度日志保存、回读和异常停止，并取得端到端耗时数据后再评估性能。
 6. 检查 Material 3 / Miuix 双向切换、主题恢复、不同字体和屏幕尺寸、旋转重建、返回键及原生库加载。
-7. 准备 LSPosed 模块仓库收录申请，跟进审核和索引状态；根据实际结果修正实现与文档，再决定是否扩大宿主版本或设备支持范围。
+7. 补齐模块分发仓库显示名称，跟进 Manager 与网站索引状态；根据实际结果修正实现与文档，再决定是否扩大宿主版本或设备支持范围。
 
 以上工作由维护者持续推进。问题反馈可附版本、复现步骤和脱敏日志，请勿提交宿主 APK、小说正文或账号凭据。
 

@@ -10,7 +10,7 @@
 
 **新包名会被 Android 视为新应用，不能直接覆盖旧包名版本；旧模块 App 的功能开关、主题、目录草稿和 App 自身的 SAF 授权不会自动复制。** 本版已完成 release 离线编译、原签名 v2/v3 及安装包检查，尚未安装或进行真机迁移验证。
 
-源码继续在[原仓库](https://github.com/caixukun6817/fanqie-download-panel)维护，保留旧版安装包。接下来将以新应用 ID 申请 LSPosed 模块仓库收录；准备或提交申请不等于审核通过或已被索引。历版变化见[更新记录](CHANGELOG.md)。
+源码继续在[原仓库](https://github.com/caixukun6817/fanqie-download-panel)维护，保留旧版安装包。[收录申请 #2995](https://github.com/Xposed-Modules-Repo/submission/issues/2995)已获机器人批准，[模块分发仓库](https://github.com/Xposed-Modules-Repo/io.github.caixukun6817.fanqieassistant)已发布 0.2.8 安装包。分发仓库显示名称尚需在 GitHub 网页补填，Manager 与网站索引结果尚未确认。历版变化见[更新记录](CHANGELOG.md)。
 
 ## 从 0.2.7 及更早版本迁移
 
