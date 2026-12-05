@@ -1,8 +1,8 @@
-# 第三方依赖与许可
+# 番茄助手：第三方依赖与许可
 
-0.1.9 实际链接 Kotlin、AndroidX Compose / Material 3 与 Miuix 运行库。下表来自已解析的 releaseRuntimeClasspath，不再把运行库记为仅视觉参考。原始 AAR/JAR 不作源码仓库附件；编译后的代码、资源及适用原生库随 APK 分发。
+番茄助手 0.2.7 实际链接 Kotlin、AndroidX Compose / Material 3 与 Miuix 运行库，共 82 个 `releaseRuntimeClasspath` 制品。依赖版本与 0.1.9 首次解析的基线一致，原始来源记录继续保留。编译后的代码、资源及适用原生库随 APK 分发；原始 AAR/JAR 不作为源码仓库附件。
 
-完整运行库制品、POM、SHA-256、原生库来源和 NOTICE 对应关系见 [THIRD_PARTY.json](THIRD_PARTY.json)。Apache-2.0 全文保存在 [licenses/Apache-2.0.txt](licenses/Apache-2.0.txt)，MaterialKolor MIT 原文保存在 [licenses/MaterialKolor-MIT.txt](licenses/MaterialKolor-MIT.txt)，并随 APK 的 assets/licenses 收录；上游制品携带的许可和 NOTICE 原样保留。项目自身许可不覆盖依赖许可。
+完整制品、POM、SHA-256、原生库来源和声明对应关系见 [THIRD_PARTY.json](THIRD_PARTY.json)。Apache-2.0 全文见 [Apache-2.0.txt](licenses/Apache-2.0.txt)，MaterialKolor MIT 原文见 [MaterialKolor-MIT.txt](licenses/MaterialKolor-MIT.txt)。APK 的 `assets/licenses/` 保留这两份全文及 56 份上游原始许可声明，汇总署名见 `assets/THIRD_PARTY_NOTICES.txt`。项目自身许可不覆盖依赖许可。
 
 ## 随 APK 分发的运行库
 
@@ -99,7 +99,7 @@
 
 libxposed API 102.0.0 仅用于编译，运行实现由框架提供，不打包 API 类。Android 平台、JDK、Gradle、AGP、Kotlin 编译器、D8/R8、ARM AAPT2、zipalign、apksigner、Bash 和 Python 都只用于构建，不随 APK 分发。具体构建版本和来源见 [BUILDING.md](BUILDING.md) 及第三方 JSON 的工具条目。Gradle wrapper 自身若作为源码工程的一部分分发，需保留其 Apache-2.0 许可。
 
-早期 API35 桩、API29 资源制品和 D8 8.3.37 的原记录保留为历史输入；新 SDK35 r02 的完整 ZIP 不补写成历史制品的来源。SDK 和工具含多种组件许可，不统一概括为 Apache-2.0。
+历史 API35 编译桩、API29 资源制品和 D8 8.3.37 的来源缺口仍如实保留；它们与后续使用的 SDK 37.0 revision 2 是不同输入。SDK 和构建工具不随源码或 APK 分发，其多种组件许可不能统一概括为 Apache-2.0。
 
 RxJava 由宿主提供，通过反射使用，本模块未打包其实现；宿主中的实际版本未核实。
 
@@ -138,6 +138,6 @@ MaterialKolor 5.0.1，Copyright (c) 2025 Jordon de Hoog，MIT License。完整�
 
 ## 番茄与小说内容
 
-番茄免费小说是独立的专有应用。本模块只引用互操作所需的名称和正常阅读会话，不包含宿主 APK、反编译源码、第三方下载器代码、小说正文或章节缓存。项目代码许可不授予宿主软件、商标或小说内容的权利。
+番茄免费小说是独立的专有应用，与番茄助手无官方关联。公开源码与安装包不包含宿主 APK、反编译样本、第三方下载器代码、小说正文或章节缓存。项目代码许可不授予宿主软件、商标或小说内容的权利。
 
 原创部分采用 [Apache-2.0](LICENSE)，Copyright 2026 caixukun6817；项目版权说明见 [NOTICE](NOTICE)。

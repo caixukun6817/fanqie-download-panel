@@ -14,7 +14,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
 
-/** Reflection adapter for the statically examined target APK, version 7.4.5.32. */
+/** Reflection adapter for the locally examined APKs; exact profiles live in HostCompatibility. */
 public final class ReaderBridge {
     public static final String TARGET = "com.dragon.read";
     public static final String READER = "com.dragon.read.reader.ui.ReaderActivity";
@@ -85,6 +85,7 @@ public final class ReaderBridge {
             throw new ReadException("当前不是可用的小说阅读页");
         String id=requiredText(call(activity,"getBookId"),"书籍编号尚未就绪");
         Object reader=call(activity,"getReaderClient");
+        HostCompatibility.bind(activity,reader);
         requireMatches(reader,id);
         if(activity.isFinishing()||activity.isDestroyed()||call(activity,"getReaderClient")!=reader
                 ||!id.equals(call(activity,"getBookId")))throw new ReadException("阅读会话正在切换");
@@ -104,6 +105,7 @@ public final class ReaderBridge {
 
         String bookId = requiredText(call(activity, "getBookId"), "书籍编号尚未就绪");
         Object client = call(activity, "getReaderClient");
+        HostCompatibility.Profile profile = HostCompatibility.bind(activity, client);
         requireMatches(client, bookId);
         Object provider = call(client, "getBookProviderProxy");
         Object book = requiredObject(field(provider, "b"), "书籍信息尚未加载");
@@ -123,8 +125,8 @@ public final class ReaderBridge {
         Class<?> interceptPage = hostClass(
                 "com.dragon.reader.lib.parserlevel.model.page.InterceptPageData", loader);
         if (interceptPage.isInstance(page)
-                || (!hasBodyText(page, loader)
-                && !hasCachedBodyText(client, chapterId, page, loader))) {
+                || (!hasBodyText(page, loader, profile)
+                && !hasCachedBodyText(client, chapterId, page, loader, profile))) {
             throw new ReadException("当前页没有可读取的正文");
         }
 
@@ -207,6 +209,7 @@ public final class ReaderBridge {
             throw new ReadException("章节加载不能在主线程执行");
         }
         requiredText(chapterId, "章节编号为空");
+        HostCompatibility.Profile profile = HostCompatibility.forClient(client);
         requireMatches(client, bookId);
         if (Thread.currentThread().isInterrupted()) {
             throw new ReadException("章节加载已取消");
@@ -237,8 +240,8 @@ public final class ReaderBridge {
             throw new ReadException("章节内容过大，已停止处理");
         }
         // keyVersion is not a plaintext-success flag: the host's successful wrapper can retain it.
-        // Only consume a successful normal f(...) result, then let the original h(...) parse it.
-        Object chapter = invoke(serviceClass.getMethod("h", infoClass), service, info);
+        // Consume only the normal service's successful result and the version-matched original parser.
+        Object chapter = invoke(serviceClass.getMethod(profile.parseMethod, infoClass), service, info);
         requiredObject(chapter, "宿主未能解析出可读章节");
         if (!chapterId.equals(call(chapter, "getChapterId"))) {
             throw new ReadException("解析后的章节编号不一致");
@@ -251,6 +254,7 @@ public final class ReaderBridge {
         if (paragraphs.isEmpty() || paragraphs.size() > MAX_PARAGRAPHS) {
             throw new ReadException("章节段落为空或超过处理上限");
         }
+        ParagraphTypes types = new ParagraphTypes(loader);
         StringBuilder text = new StringBuilder();
         int inspected = 0;
         for (Object paragraph : paragraphs) {
@@ -262,14 +266,10 @@ public final class ReaderBridge {
             }
             requiredObject(paragraph, "宿主返回了无效段落");
             Object type = field(paragraph, "c");
-            if (!(type instanceof Enum<?>)) {
-                throw new ReadException("宿主段落类型不兼容");
-            }
-            String typeName = ((Enum<?>) type).name();
-            if ("TITLE".equals(typeName)) {
+            if (type == types.title) {
                 continue;
             }
-            if (!"PARAGRAPH".equals(typeName)) {
+            if (type != types.body) {
                 throw new ReadException("宿主返回了不支持的段落类型");
             }
             Object value = field(paragraph, "b");
@@ -302,8 +302,8 @@ public final class ReaderBridge {
 
     /** Reads only an already existing cache; a cache hit alone is not a readiness proof. */
     private static boolean hasCachedBodyText(Object client, String chapterId, Object page,
-            ClassLoader loader) throws Exception {
-        Class<?> cacheClass = hostClass("tw7.u", loader);
+            ClassLoader loader, HostCompatibility.Profile profile) throws Exception {
+        Class<?> cacheClass = hostClass(profile.cacheClass, loader);
         Object companion = requiredObject(cacheClass.getField("c").get(null), "宿主缓存格式不兼容");
         Object cache;
         // The host cache factory synchronizes on this same companion, not on a module-owned lock.
@@ -344,6 +344,7 @@ public final class ReaderBridge {
                 || ((List<?>) paragraphsValue).size() > MAX_PARAGRAPHS) {
             return false;
         }
+        ParagraphTypes types = new ParagraphTypes(loader);
         int checkedParagraphs = 0;
         for (Object paragraph : (List<?>) paragraphsValue) {
             if (++checkedParagraphs > MAX_PARAGRAPHS) {
@@ -353,7 +354,7 @@ public final class ReaderBridge {
                 continue;
             }
             Object type = field(paragraph, "c");
-            if (!(type instanceof Enum<?>) || !"PARAGRAPH".equals(((Enum<?>) type).name())) {
+            if (type != types.body) {
                 continue;
             }
             Object value = field(paragraph, "b");
@@ -365,21 +366,23 @@ public final class ReaderBridge {
         return false;
     }
 
-    private static boolean hasBodyText(Object page, ClassLoader loader) throws Exception {
+    private static boolean hasBodyText(Object page, ClassLoader loader,
+            HostCompatibility.Profile profile) throws Exception {
         Object lines = call(page, "c");
         if (!(lines instanceof Iterable<?>)) {
             return false;
         }
         Class<?> textLine = hostClass("com.dragon.reader.lib.parserlevel.model.line.e", loader);
+        ParagraphTypes types = new ParagraphTypes(loader);
         int inspected = 0;
         for (Object line : (Iterable<?>) lines) {
             if (++inspected > 4096) {
                 return false;
             }
             if (textLine.isInstance(line)) {
-                Object paragraph = call(line, "Z0");
+                Object paragraph = call(line, profile.paragraphGetter);
                 Object type = paragraph == null ? null : call(paragraph, "getType");
-                if (!(type instanceof Enum<?>) || !"PARAGRAPH".equals(((Enum<?>) type).name())) {
+                if (type != types.body) {
                     continue;
                 }
                 Object formattedText = call(line, "U0");
@@ -393,6 +396,20 @@ public final class ReaderBridge {
             }
         }
         return false;
+    }
+
+    /** Both examined versions publish these exact singleton fields; the newer type is not an enum. */
+    private static final class ParagraphTypes {
+        final Object title;
+        final Object body;
+        ParagraphTypes(ClassLoader loader) throws Exception {
+            Class<?> type = hostClass(
+                    "com.dragon.reader.lib.parserlevel.model.line.IDragonParagraph$Type", loader);
+            title = type.getField("TITLE").get(null);
+            body = type.getField("PARAGRAPH").get(null);
+            if (!type.isInstance(title) || !type.isInstance(body) || title == body)
+                throw new ReadException("宿主段落类型不兼容");
+        }
     }
 
     private static void requireMatches(Object client, String bookId) throws Exception {

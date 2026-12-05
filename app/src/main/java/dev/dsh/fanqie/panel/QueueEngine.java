@@ -18,7 +18,7 @@ public final class QueueEngine {
     private static final int MAX_TOTAL_PARTS = 20000;
     private static final int CHECKPOINT_EVENTS = 25;
     private static final long CHECKPOINT_NS = 5_000_000_000L;
-    private static final long MIN_REQUEST_INTERVAL_NS = 100_000_000L;
+    private static final long MIN_REQUEST_INTERVAL_NS = 50_000_000L;
     private static QueueEngine instance;
     public static synchronized QueueEngine get(Context c) {
         if (instance == null) instance = new QueueEngine(c.getApplicationContext());
@@ -37,17 +37,25 @@ public final class QueueEngine {
         boolean wanted, deleting, resumeOnReturn, exporting;
         String exportState="", exportNote=""; // Session-only UI state; never replay work after a process restart.
         long revision;
+        // Process-local successful chapter timings, never persisted or used for queue decisions.
+        long requestNanos, saveNanos, waitNanos;
+        int timedParts;
         int success, failed, cursor;
         final List<Part> parts = new ArrayList<>();
     }
     public static final class ViewState {
-        public final String key, bookId, title, state, note, exportUri, exportState, exportNote;
+        public final String key, bookId, title, state, note, exportUri, exportState, exportNote, timing;
         public final boolean exporting;
         public final int success, failed, total, processed;
         ViewState(Job j) {
             key=j.key; bookId=j.bookId; title=j.title; state=j.state; note=j.note; exportUri=j.exportUri;
             exporting=j.exporting;exportState=j.exportState;exportNote=j.exportNote;
             success=j.success; failed=j.failed; total=j.parts.size(); processed=success+failed;
+            timing=j.timedParts==0?"本进程尚无成功章节的耗时记录。"
+                    :"本进程成功保存 "+j.timedParts+" 章，平均每章：\n获取及解析 "+(j.requestNanos/j.timedParts/1_000_000L)
+                    +" 毫秒 · 正文及进度保存 "+(j.saveNanos/j.timedParts/1_000_000L)
+                    +" 毫秒 · 限速等待 "+(j.waitNanos/j.timedParts/1_000_000L)
+                    +" 毫秒\n仅统计本进程成功章节，不含排队、失败请求和队列快照开销；不是纯网络测速。";
         }
     }
     public interface Callback { void done(String text); }
@@ -268,7 +276,9 @@ public final class QueueEngine {
             }
         }
         if(selected==null){persist();return;}
+        long waitStarted=System.nanoTime();
         waitForRequestSlot();
+        long waitedNanos=System.nanoTime()-waitStarted;
         synchronized(lock){if(selected.revision!=revision||!selected.wanted||!readerVisible||!selected.bookId.equals(activeBook))return;}
         Object current=client.get();
         if(current==null || !ReaderBridge.matches(current,selected.bookId)) {
@@ -279,19 +289,25 @@ public final class QueueEngine {
             persist();return;
         }
         try {
+            long requestStarted=System.nanoTime();
             String text=ReaderBridge.loadText(current,selected.bookId,next.id);
+            long requestedNanos=System.nanoTime()-requestStarted;
             synchronized(lock) {
                 if(selected.revision!=revision||!selected.wanted||!readerVisible||client.get()!=current||!selected.bookId.equals(activeBook))return;
             }
             // Success becomes visible only after both the exact body and its small journal record are durable.
+            long saveStarted=System.nanoTime();
             saveChapter(selected,next,text);
             synchronized(lock){if(selected.deleting||selected.revision!=revision)return;}
             recordProgress(selected,next,"ok","");
+            long savedNanos=System.nanoTime()-saveStarted;
             synchronized(lock) {
                 if(selected.deleting)return;
                 if(!"ok".equals(next.state)) {
                     if("failed".equals(next.state))selected.failed--;
                     next.state="ok";next.error="";selected.success++;
+                    selected.requestNanos+=requestedNanos;selected.saveNanos+=savedNanos;
+                    selected.waitNanos+=waitedNanos;selected.timedParts++;
                 }
             }
         } catch(SaveError e) {

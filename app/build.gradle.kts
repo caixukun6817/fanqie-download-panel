@@ -16,8 +16,8 @@ android {
         applicationId = "dev.dsh.fanqie.panel"
         minSdk = 29
         targetSdk = 35
-        versionCode = 10
-        versionName = "0.1.9"
+        versionCode = 18
+        versionName = "0.2.7"
     }
 
     compileOptions {

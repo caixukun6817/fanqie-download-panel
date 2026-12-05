@@ -34,7 +34,7 @@ final class ExportDiagnostics {
     static String snapshot(){
         String process="unknown";
         try{process=token(Application.getProcessName(),120);}catch(RuntimeException ignored){}
-        StringBuilder result=new StringBuilder("模块0.1.9 · 当前进程临时诊断\nprocess=").append(process)
+        StringBuilder result=new StringBuilder("模块0.2.7 · 当前进程临时诊断\nprocess=").append(process)
                 .append("\n详细系统日志=").append(verbose?"开":"关")
                 .append("；最多24条，进程结束后清空。\n仅含版本、组件状态和连接阶段，不含书名、正文或文件路径。\n");
         synchronized(events){
@@ -88,12 +88,12 @@ final class ExportDiagnostics {
                 +" serviceEnabled="+service+" exported="+exported+" resolves="+resolves
                 +" permission="+permission+" componentSetting="+component;}
         String rejectedMessage(){
-            if("true".equals(stopped))return "系统未接受导出连接，模块当前被标记为停止；请手动打开番茄下载面板后重试";
+            if("true".equals(stopped))return "系统未接受导出连接，模块当前被标记为停止；请手动打开番茄助手后重试";
             if("false".equals(application)||"false".equals(service)||"2".equals(component)||"3".equals(component))
                 return "系统未接受导出连接，查询到模块或服务被禁用；请检查模块应用状态";
             if("missing".equals(service))return "系统未接受导出连接，未查询到模块导出服务；请确认已覆盖安装新版并重开番茄";
             if("false".equals(exported)||"false".equals(permission))return "系统未接受导出连接，服务访问条件不满足；请查看导出诊断";
-            return "系统未接受后台导出连接；请到面板工具的导出诊断查看状态，临时可手动打开番茄下载面板后重试";
+            return "系统未接受后台导出连接；请到面板工具的导出诊断查看状态，临时可手动打开番茄助手后重试";
         }
     }
 }

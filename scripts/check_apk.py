@@ -27,11 +27,12 @@ with zipfile.ZipFile(apk) as z:
     classes={};dex_names=sorted(n for n in names if re.fullmatch(r'classes\d*\.dex',n))
     for name in dex_names:classes.update(descriptors(z.read(name)))
     assert classes['Ldev/dsh/fanqie/panel/ModuleMain;']=='Lio/github/libxposed/api/XposedModule;'
-    for name in ['ReaderBridge','QueueEngine','ProgressJournal','PanelController','PanelPresenter','PanelScreenKt','ThemeUiKt','LauncherScreenKt','ComposeWindow','ThemePreferences','ThemeProvider','TxtExporter','MainActivity','ExportSettings','ExportProtocol','ExportService','ExportDestination','ExportDiagnostics','DirectorySync']:
+    for name in ['ReaderBridge','QueueEngine','ProgressJournal','PanelController','PanelPresenter','PanelScreenKt','ThemeUiKt','LauncherScreenKt','ComposeWindow','ThemePreferences','ThemeProvider','FeaturePreferences','FeatureProvider','HostCompatibility','HostSettingsEntry','TxtExporter','MainActivity','ExportSettings','ExportProtocol','ExportService','ExportDestination','ExportDiagnostics','DirectorySync','LocalMembership','MembershipValues']:
         assert f'Ldev/dsh/fanqie/panel/{name};' in classes,name
     assert classes['Ldev/dsh/fanqie/panel/ExportService;']=='Landroid/app/Service;'
     assert classes['Ldev/dsh/fanqie/panel/MainActivity;']=='Landroidx/activity/ComponentActivity;'
     assert classes['Ldev/dsh/fanqie/panel/ThemeProvider;']=='Landroid/content/ContentProvider;'
+    assert classes['Ldev/dsh/fanqie/panel/FeatureProvider;']=='Landroid/content/ContentProvider;'
     assert 'Ldev/dsh/fanqie/panel/ExportActivity;' not in classes
     assert not any(n.startswith(('Lio/github/libxposed/api/','Lde/robv/android/xposed/')) for n in classes)
     assert 'Landroidx/compose/ui/platform/ComposeView;' in classes
@@ -64,7 +65,8 @@ for item in native:
     item['upstreamSha256']=provenance[item['path']]['sha256']
 
 badging=(build/'badging.txt').read_text()
-assert "package: name='dev.dsh.fanqie.panel' versionCode='10' versionName='0.1.9'" in badging
+assert "package: name='dev.dsh.fanqie.panel' versionCode='18' versionName='0.2.7'" in badging
+assert "application-label:'番茄助手'" in badging,'application name differs'
 assert "sdkVersion:'29'" in badging and "targetSdkVersion:'35'" in badging
 assert "launchable-activity: name='dev.dsh.fanqie.panel.MainActivity'" in badging
 assert 'application-debuggable' not in badging,'release must not be debuggable'
@@ -73,8 +75,8 @@ assert set(permissions)<={'dev.dsh.fanqie.panel.DYNAMIC_RECEIVER_NOT_EXPORTED_PE
 manifest=(build/'manifest.txt').read_text()
 assert 'dev.dsh.fanqie.panel.ExportService' in manifest or '.ExportService' in manifest
 assert 'ExportActivity' not in manifest and manifest.count('E: service ')==1
-assert manifest.count('E: provider ')==1 and 'ThemeProvider' in manifest
-assert 'dev.dsh.fanqie.panel.theme' in manifest
+assert manifest.count('E: provider ')==2 and 'ThemeProvider' in manifest and 'FeatureProvider' in manifest
+assert 'dev.dsh.fanqie.panel.theme' in manifest and 'dev.dsh.fanqie.panel.features' in manifest
 assert 'E: receiver ' not in manifest
 assert 'androidx.startup.InitializationProvider' not in manifest
 sign=(build/'signature.txt').read_text()
@@ -86,11 +88,14 @@ assert lock.is_file() and lock.read_text().strip()==cert,'original signing ident
 locks=[p for p in [root/'gradle.lockfile',root/'buildscript-gradle.lockfile',root/'app/buildscript-gradle.lockfile',root/'app/gradle.lockfile'] if p.is_file()]
 assert locks,'resolved Gradle dependency lock is missing'
 report={'artifact':str(apk),'sha256':digest(apk),'bytes':apk.stat().st_size,
-        'versionName':'0.1.9','versionCode':10,'compileSdk':37,'minSdk':29,'targetSdk':35,'xposedApi':102,
+        'appName':'番茄助手','versionName':'0.2.7','versionCode':18,'compileSdk':37,'minSdk':29,'targetSdk':35,'xposedApi':102,
         'signatureCertificateSha256':cert,'signatureSchemesVerified':['v2','v3'],'scope':['com.dragon.read'],
         'embeddedApiClasses':False,'themes':['material','miuix'],'defaultTheme':'material',
         'dexFiles':dex_names,'classes':len(classes),'nativeLibraries':native,'usesPermissions':permissions,
-        'licenseEntries':license_entries,'themeProviderReadOnly':True,
+        'licenseEntries':license_entries,'themeProviderReadOnly':True,'featureProviderReadOnly':True,
+        'supportedHostVersions':['7.4.5.32','7.4.7.32'],'registeredFeatures':['download_panel','local_membership'],
+        'defaultFeatures':{'download_panel':False,'local_membership':False},
+        'hostSettingsEntry':{'title':'模块选项','position':'root settings list start','implementations':['native','kmp'],'opensFeatureSwitches':True},
         'runtimeVerified':False,'installed':False,'testsRun':False,
         'checks':'ZIP CRC, DEX declarations, real Compose/Material3/Miuix classes, API102 metadata/scope, SDK/version/launcher, component/permission/native inventory, original certificate v2/v3, zipalign',
         'dependencyLocks':{str(p.relative_to(root)):digest(p) for p in locks},

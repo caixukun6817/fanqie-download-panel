@@ -1,0 +1,41 @@
+{
+  "selfBuilt": true,
+  "version": "v0.2.7",
+  "sha256": "894ac02f72d09cb5503978004f2c8496447789d2fe4922a8e4740882b08a9a1c",
+  "artifact": "release-assets/番茄助手_0.2.7_20261206-032637_api102.apk",
+  "bytes": 26511268,
+  "appName": "番茄助手",
+  "packageName": "dev.dsh.fanqie.panel",
+  "versionName": "0.2.7",
+  "versionCode": 18,
+  "buildDate": "2026-12-06",
+  "buildTimeZone": "Asia/Shanghai",
+  "signatureCertificateSha256": "585279253695cff42289c089846e41505e77c9ee6e292e3f61f8af7937ebe0c3",
+  "signatureSchemesVerified": [
+    "v2",
+    "v3"
+  ],
+  "compileSdk": 37,
+  "minSdk": 29,
+  "targetSdk": 35,
+  "xposedApi": 102,
+  "compiledInputManifest": "release/compiled-inputs-v0.2.7.json",
+  "compiledInputManifestSha256": "e4d758000a04bf973e3c87af65176543d60fe5eb8c4a52dcaf825d18200f1306",
+  "compiledInputsUnchangedSinceBuild": true,
+  "postBuildChanges": "Release documentation and publication metadata only; no module source, resources, packaged notices or dependencies were changed.",
+  "thirdPartyAttributionSha256": "c5a930e0efb544d26e0970657f62a6f6e6bd6c630040db12de49a779d86ad33a",
+  "runtimeArtifacts": 82,
+  "upstreamNoticesVerified": 56,
+  "nativeBinariesMatchUpstream": true,
+  "checksCompleted": "ZIP CRC, DEX declarations, real Compose/Material3/Miuix classes, API102 metadata/scope, SDK/version/launcher, component/permission/native inventory, original certificate v2/v3, zipalign",
+  "runtimeVerified": false,
+  "installed": false,
+  "testsRunThisRelease": false,
+  "historicalLogicChecks": {
+    "version": "0.2.6",
+    "featurePreferencesPassed": 22,
+    "membershipValuesPassed": 25,
+    "rerunFor027": false,
+    "limits": "Controlled JVM fixtures only; not device, real framework, account entitlement, advertisement removal, upgrade or performance verification."
+  }
+}

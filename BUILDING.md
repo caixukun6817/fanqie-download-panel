@@ -1,56 +1,119 @@
 # 构建说明
 
-## 当前工程
+## 当前版本与已有结果
 
-0.1.9 将 UI 迁移到 Kotlin / Jetpack Compose，下载、缓存、目录同步和 API102 Hook 继续使用原 Java 实现。工程采用 Gradle Kotlin DSL，版本目标为 0.1.9 / versionCode 10，minSdk29、targetSdk35、Java 17 字节码目标。
+当前项目名称为“番茄助手”，版本 **0.2.7 / versionCode 18**，包名为 `dev.dsh.fanqie.panel`。界面使用 Kotlin / Jetpack Compose，下载、缓存、目录同步和 Modern API 102 Hook 主要使用 Java 实现。
 
-工程固定 Gradle 9.7.1、Android Gradle Plugin 9.4.1、Kotlin Compose compiler 2.4.20、Compose runtime/UI/foundation 1.12.0、Material 3 1.4.0 与 Miuix 0.9.4。实际 release 运行依赖已解析为 82 项制品，完整版本以 Gradle 锁文件和构建依赖清单为准；Compose BOM 2026.08.00 会将 Material 3 升到 alpha，本工程改用显式稳定版本约束。
+0.2.7 已在维护者的 Ubuntu / Linux ARM64 环境中完成 release 离线编译，以及应用名称、原签名 v2/v3、zipalign、版本、SDK、API 102 元数据、组件和依赖许可检查。安装包为 26,511,268 字节，SHA-256：
 
-Miuix 0.9.4 Android AAR 的 metadata 明确要求 minCompileSdk37，因此 compileSdk 使用 37，平台目录为 `android-37.0`。这不改变 minSdk29 与 targetSdk35。新平台来自 Google 官方 `platform-37.0_r02.zip`，67,281,901 字节，官方 SHA-1 为 `ed8ebf7f8822a4de5686d427f237d2fa30ff7410`，本地 SHA-256 为 `840b23e827f96e64aea4c89a1194aac3dc5f6bad37edb231c5c795d890330e8d`。
+```text
+894ac02f72d09cb5503978004f2c8496447789d2fe4922a8e4740882b08a9a1c
+```
 
-0.1.9 已通过 Gradle release 构建、原签名和离线制品核对。构建插件与实际用到的编译/运行依赖归档为 278 个坐标、651 个文件，保存在集中依赖目录的 `build-resolved`；82 项 release 运行制品另有独立许可清单。没有安装或运行应用，也未执行单元、功能、设备、UI 或性能测试。
+开发和编译使用 AI 辅助。以上结果来自实际构建与安装包检查，未进行真机安装、名称显示、覆盖升级或功能测试，也不代表其他环境已经可以离线或逐字节复现。
 
-## 外部前提
+## 工具链与依赖
 
-- Ubuntu / Linux aarch64 上可运行的 OpenJDK 21、Bash、Python 3、aapt、zipalign 和 apksigner。
-- `../tools/paths.sh` 提供 `PROJ_OUT 番茄下载面板`；所有交付目录从该函数取得。
-- `../工具与归档/编译依赖/番茄下载面板/` 保存 SDK、Gradle 分发包、ARM aapt2 和已归档依赖，不把依赖工具散放到项目里。
-- 原 `libxposed-api-102.0.0.jar` 仅作为 compileOnly，不打进 APK；公开源码构建时放到 `libs/libxposed-api-102.0.0.jar`，或设置 `LIBXPOSED_API_JAR` 指向本地同版本文件。
-- 完整 Android SDK 平台与 build-tools。Google 的 Linux build-tools 中包含 x86_64 原生程序，不能直接在此 aarch64 环境运行；必须使用已核对来源与哈希的 ARM 工具。
-- 私有 `signing/fanqie-panel.jks`、`signing/password` 和 `signing/certificate-sha256.txt`；密钥别名 `fanqie-panel`。缺失时停止，不自动生成替代签名。
+| 项目 | 当前配置 |
+|---|---|
+| 构建 JDK | OpenJDK 21；Java 字节码目标为 17 |
+| Gradle | 9.7.1 |
+| Android Gradle Plugin | 9.4.1 |
+| Kotlin Compose compiler 插件 | 2.4.20 |
+| Android SDK | compileSdk 37、build-tools 37.0.0 |
+| 应用系统要求 | minSdk 29、targetSdk 35 |
+| Compose runtime / UI / foundation | 1.12.0 |
+| Material 3 | 1.4.0 |
+| Miuix | 0.9.4 |
+| libxposed API | 102.0.0，仅 compileOnly |
 
-Gradle 缓存、SDK 和签名不随源码公开分发。SDK 使用其各自条款；构建工具中的多来源组件不能统一按 Apache-2.0 概括。
+Miuix 0.9.4 AAR 的 metadata 要求 minCompileSdk 37，因此使用 SDK 37 编译；这不提高应用的 minSdk 和 targetSdk。Compose 与 Material 3 使用显式版本约束，不使用会将 Material 3 升到 alpha 的 BOM 约束。完整插件和运行依赖以 Gradle 构建文件、锁文件及[第三方来源清单](THIRD_PARTY.json)为准。
 
-## 本机设置
+主要上游来源：
 
-`local.properties` 中的 `sdk.dir` 指向集中依赖目录下的 SDK。ARM aapt2 的位置由 `build.sh` 根据集中依赖目录通过 Gradle `-Pandroid.aapt2FromMavenOverride=...` 传入，不包含开发机绝对路径，也不写入全局设置。AGP 下载的默认 Linux Maven aapt2 通常是 x86_64，不能作为此环境的回退。
+- [Gradle 9.7.1](https://services.gradle.org/distributions/gradle-9.7.1-bin.zip)：wrapper 配置包含分发包 SHA-256 校验。
+- [Android SDK Platform 37.0 revision 2](https://dl.google.com/android/repository/platform-37.0_r02.zip)与 [build-tools 37.0.0](https://dl.google.com/android/repository/build-tools_r37_linux.zip)。SDK 和构建工具按其各自条款使用。
+- [libxposed API 102.0.0](https://github.com/libxposed/api/tree/102.0.0)：运行实现由框架提供，不打进 APK。
+- [Material 3](https://developer.android.com/jetpack/androidx/releases/compose-material3)与 [Miuix](https://github.com/compose-miuix-ui/miuix)：作者、版本、许可和适用 NOTICE 见[第三方依赖](THIRD_PARTY_NOTICES.md)。
 
-`gradlew` 固定 Gradle 9.7.1，使用集中归档的本地分发包并校验 SHA-256。运行依赖及配置版本保存在 Gradle 锁文件；解析制品、POM 与哈希记录于依赖清单。缓存归档与跨环境字节复现是不同事项，没有执行全新环境的离线重建。
+ARM64 环境需要能在对应架构运行的 aapt2、zipalign 等工具。实际 ARM 工具来源包括 [Commit451 的 Android ARM build-tools](https://github.com/Commit451/android-arm-build-tools/releases/tag/platform-tools-37.0.0)与 Ubuntu arm64 软件包，具体版本和校验记录保留在第三方清单中。Google 的 Linux build-tools 含 x86_64 原生程序，不能直接当作 ARM64 工具运行。AGP 9.4.1 使用其内置 D8/R8 9.4.24；历史独立 D8 不作为当前编译入口。
 
-当前 ARM aapt2 / aidl / zipalign / split-select 来自 Commit451 的 AOSP `android-17.0.0_r1`、build-tools37.0.0 归档，整体 SHA-256 为 `29b1fa192c005d42c228b6ad0f0ad29161453be324308c3bfaa5783c7f76fddc`。AGP 另要求的 aapt 与 dexdump 来自本机 Ubuntu arm64 软件包，真实 `core-lambda-stubs.jar` 从 Google 官方 `build-tools_r37_linux.zip` 提取；该 ZIP 的 SHA-256 为 `01af179347cbcd9c208b7f8171f7b21f6dd1d2f85bcd15e88caa51d5d7b86060`。没有调用其中的 x86 原生程序。
+## 从公开源码构建
 
-AGP 9.4.1 使用其 builder JAR 内置的 D8/R8 9.4.24（提交 `61dc59bf271ddb314b5e0953231bd22df0ffb17e`）；旧版独立 D8 8.3.37 仅保留为历史构建输入。外部工具及其源归档、二进制哈希单独记录于第三方清单。
+公开仓库包含 Gradle 工程、依赖锁、`gradlew` / `gradlew.bat`及 wrapper 配置，但**不包含 `gradle/wrapper/gradle-wrapper.jar`**。新克隆的源码不能直接使用 `./gradlew`；应先安装 Gradle 9.7.1，直接调用 `gradle`，或在本机生成 wrapper 后使用脚本。SDK、Gradle 缓存、应用运行库的原始 AAR/JAR、发布签名和宿主 APK 均不随源码分发。
 
+首次解析依赖通常需要联网；只有相应分发包、插件和全部依赖已经就绪时，才可使用 Gradle 离线模式。锁文件固定版本，不等于包含了依赖缓存。
 
-## 构建与签名
+准备步骤：
+
+1. 安装 **Gradle 9.7.1**、可运行的 JDK 21 和适合本机架构的 Android SDK / build-tools，按 Android SDK 条款完成本地配置。
+2. 在本机 `local.properties` 中配置 `sdk.dir`，或设置 Android SDK 环境。不要提交开发机绝对路径。
+3. 从 libxposed 官方同版本来源准备 API JAR，放到 `libs/libxposed-api-102.0.0.jar`，或用 `LIBXPOSED_API_JAR`指定本地文件；保持 compileOnly，不将 API 实现打入 APK。
+4. 保留锁定版本及 wrapper 的校验值，确保构建插件和依赖可解析。ARM64 上还需为 AGP 指定已核实来源的 ARM aapt2；项目支持通过 `android.aapt2FromMavenOverride`属性传入本地路径。
+5. 需要 release 包时，将本地 release 签名配置改为自己有权使用的密钥。原发布私钥及口令不公开，不应请求、提交或替换他人的签名材料。
+
+在依赖和工具就绪后，可直接使用本机安装的 Gradle 9.7.1 调用调试构建任务：
+
+```sh
+gradle --no-daemon :app:assembleDebug
+```
+
+准备好自有 release 签名后，对应任务为：
+
+```sh
+gradle --no-daemon :app:assembleRelease
+```
+
+如需使用 `./gradlew`，先在项目根目录生成本地 wrapper：
+
+```sh
+gradle wrapper --gradle-version 9.7.1
+```
+
+该步骤在本机生成缺少的 wrapper JAR，之后才可改用 `./gradlew --no-daemon :app:assembleDebug`等命令；wrapper 使用的版本和校验值仍需与工程配置一致。
+
+标准输出分别位于 `app/build/outputs/apk/debug/`和 `app/build/outputs/apk/release/`。上述是工程任务入口，不是已经完成全新环境复现的保证。自行签名的安装包通常不能直接覆盖原签名版本；更换安装方式可能影响已有配置和数据。
+
+## 维护者发布构建
+
+现有 `build.sh`是维护者的发布入口：
 
 ```sh
 bash build.sh
 ```
 
-构建入口先归档源码并复制最近成功 APK，然后从本地私有文件读取签名口令到临时进程环境，执行 `:app:assembleRelease`。ARM 构建时由入口把集中依赖目录中的 AAPT2 路径作为 Gradle 项目属性传入。口令不打印、不写入 Gradle 配置。构建后先在本项目 staging 目录完成签名、zipalign、版本、SDK、DEX、API102 元数据、实际 Compose/Material3/Miuix 依赖类及组件清单的离线核对，成功后才复制到安装包交付目录。
+它除 Gradle 工程外，还依赖未随仓库分发的工作区辅助脚本、已归档工具/依赖及私有发布签名配置，克隆源码后不能直接假定这些前提已经存在。公开源码自行构建可按上一节准备独立环境，不需要恢复维护者的私有目录或签名。
 
-脚本不安装 APK，不启动应用，不执行单元、设备、UI 或性能测试。离线结构检查不能证明实际框架、宿主类加载、目录提供方或真机显示兼容。
+发布入口先保存源码快照和最近成功安装包，再执行 `:app:assembleRelease`。签名口令仅供临时构建进程使用，不打印或写入公开配置。安装包在暂存目录通过签名、zipalign、名称、版本、SDK、DEX、API 102 元数据、组件及运行库许可核对后，才复制到输出目录。
 
-## 框架与组件边界
+该入口不安装 APK、不启动应用，也不执行 Gradle 单元、设备、UI 或性能测试。构建报告中的 `testsRun=false`不否定另行保留的受控 JVM 检查记录，也不能解释为真机测试通过。
 
-- `META-INF/xposed` 入口、作用域与 API102-only 属性必须保留；不得打包 libxposed API 实现或 legacy Xposed。
-- 主题 Provider 只提供 `material` / `miuix` 枚举，不提供写入、文件、队列、正文或授权接口。
-- 不需要的 Startup / ProfileInstaller 自动入口在 Manifest 合并时移除。AndroidX 自定义签名权限、原生库等新增项目必须在实际合并结果中记录来源与用途。
-- 依赖运行库如随 APK 分发，须附对应版权、许可证和适用 NOTICE，见 `THIRD_PARTY_NOTICES.md`。SDK、构建工具与宿主软件不随 APK 分发。
+## 受控 JVM 检查
 
-## 复现限制
+0.2.6 已有以下独立检查结果：
 
-原签名私钥不公开。自行构建需要使用自己有权使用的密钥，不同签名通常不能覆盖安装原签名版本。
+- 配置与前台刷新：22/22，通过可控 Android stub 执行实际配置源码；覆盖双开关默认值、独立切换、读取/注册恢复、通知异常、旧查询失效和前台重读。
+- 会员日期与副本：25/25，直接编译实际值逻辑；覆盖三类日期、动态剩余秒、2038 年后的 long、原模型/列表不变、元数据保留、缺项及异常边界。
+- 历史兼容对照：0.2.5 配置 18/18；0.2.4 负对照成功编译并执行，通知失败撤回保存、查询失败不恢复两项指定回归得到确认。
 
-历史 0.1.8 使用的 API35 桩与 API29 资源输入有哈希但缺少完整原始下载来源；0.1.9 新的 SDK 平台 ZIP、Gradle 和 ARM 工具来源分别记录，不把历史输入的缺口追溯性抹去。其他环境要自行准备相同工具和依赖，不承诺 APK 字节完全一致。
+**这些结果属于 0.2.6 及对应历史源码；0.2.7 更名未改变相关业务源码，未重新执行这些用例。**
+
+公开源码包含 `scripts/check_feature_preferences.py`、`scripts/check_local_membership.py`及 `tests/`下的夹具，需要 Python 3、`javac`及`java`，以 Java 17 字节码目标编译。配置检查脚本默认使用的 0.2.4 历史源码归档不随仓库分发；复现这项负对照检查必须另行准备 **0.2.4 配置源码或归档**，再用 `--baseline`显式指定源文件、工程目录或归档。额外的 0.2.5 兼容对照也需相应历史源码，通过 `--compatibility-source`指定。新克隆的仓库不能直接复现这些历史对照，缺少归档不属于逻辑回归。
+
+会员值检查的模型、枚举与测试夹具自包含，不依赖上述历史归档，可独立调用：
+
+```sh
+python3 scripts/check_local_membership.py
+```
+
+两类检查均不构建 APK，不加载真实宿主或 LSPosed，不验证真实磁盘、Binder、覆盖升级、会员 Hook、页面缓存撤销、实际去广告、支付或服务器权益。
+
+## 结构与许可要求
+
+- 保留 `META-INF/xposed`入口、作用域及 API 102 属性，不混入 legacy Xposed 或打包 libxposed API 实现。
+- 精确适配仅限 7.4.5.32 / 74532 与 7.4.7.32 / 74732。修改宿主接口前，需要重新核对本地 DEX 声明、调用方与缓存关系。
+- 主题接口仅提供 `material` / `miuix`枚举，功能接口仅提供注册项布尔值，两者均无外部写入或文件、正文、任务与授权接口。
+- 随 APK 链接的运行库需保留对应版权、许可证和适用 NOTICE；来源见[第三方依赖](THIRD_PARTY_NOTICES.md)与[来源清单](THIRD_PARTY.json)。SDK、构建工具和宿主软件不随 APK 分发。
+- 历史 API35 桩和 API29 资源输入仍存在原始来源记录缺口，后续官方 SDK 的记录不追溯替代历史来源。尚未完成全新环境离线重建，不承诺不同环境产生完全相同的 APK 字节。
+
+项目原创部分采用 [Apache-2.0](LICENSE)，版权说明见 [NOTICE](NOTICE)，使用边界见[免责声明](DISCLAIMER.md)。

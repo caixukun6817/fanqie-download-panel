@@ -27,10 +27,8 @@ class PanelPresenter {
             return
         }
         if (activity.isFinishing || activity.isDestroyed || activity.javaClass.name != ReaderBridge.READER) return
-        try {
-            val installed = activity.packageManager.getPackageInfo(ReaderBridge.TARGET, 0)
-            if (installed.longVersionCode != 74532L || installed.versionName != "7.4.5.32") return
-        } catch (_: Exception) {
+        if (!HostCompatibility.supports(activity)) {
+            ExportDiagnostics.event("host_version", "result=unsupported")
             return
         }
         active = WeakReference(activity)
@@ -81,6 +79,8 @@ class PanelPresenter {
         private var entry: ComposeWindow.Entry? = null
         private var dialog: ComposeWindow.PanelDialog? = null
         private var themeObserver: AutoCloseable? = null
+        private var featureObserver: AutoCloseable? = null
+        private var panelEnabled = false
         private val panelPositionTop = mutableStateOf(false)
         private var currentTitle = "正在读取书籍…"
         private var currentChapter = ""
@@ -93,7 +93,7 @@ class PanelPresenter {
             var attempts = 0
             override fun run() {
                 val a = owner.get()
-                if (a == null || active.get() !== a || a.isFinishing || a.isDestroyed) return
+                if (a == null || !panelEnabled || active.get() !== a || a.isFinishing || a.isDestroyed) return
                 try {
                     val session = ReaderBridge.session(a)
                     QueueEngine.get(a).attach(session.client, session.bookId)
@@ -127,7 +127,7 @@ class PanelPresenter {
                 }
             }
             try {
-                newEntry.view.contentDescription = "番茄下载面板，点击导入小说并查看下载进度；长按切换入口位置"
+                newEntry.view.contentDescription = "番茄助手，点击导入小说并查看下载进度；长按切换入口位置"
                 newEntry.view.visibility = View.GONE
                 content.addView(newEntry.view, entryParams(a))
                 entry = newEntry
@@ -150,16 +150,50 @@ class PanelPresenter {
             } catch (_: Throwable) {
                 null
             }
-            entry?.view?.visibility = View.VISIBLE
-            entry?.resume()
+            closeFeatureObserver()
+            featureObserver = try {
+                FeaturePreferences.observeHost(a, object : FeaturePreferences.Callback {
+                    override fun onFeatures(values: Map<String, Boolean>) {
+                        applyWhenActive(values[FeaturePreferences.DOWNLOAD_PANEL] == true)
+                    }
+                    override fun onUnavailable() {
+                        applyWhenActive(false)
+                    }
+                    private fun applyWhenActive(enabled: Boolean) {
+                        if (owner.get() === a && active.get() === a && !a.isFinishing && !a.isDestroyed) {
+                            applyPanelEnabled(enabled)
+                        }
+                    }
+                })
+            } catch (_: Throwable) {
+                ExportDiagnostics.event("feature_observer", "result=unavailable")
+                null
+            }
+        }
+
+        private fun applyPanelEnabled(enabled: Boolean) {
+            val a = owner.get() ?: return
+            val wasEnabled = panelEnabled
+            panelEnabled = enabled
             main.removeCallbacks(reconnect)
-            reconnect.attempts = 0
-            reconnect.run()
+            if (enabled) {
+                entry?.view?.visibility = View.VISIBLE
+                entry?.resume()
+                reconnect.attempts = 0
+                reconnect.run()
+            } else {
+                entry?.pause()
+                entry?.view?.visibility = View.GONE
+                closePanel()
+                if (wasEnabled) QueueEngine.get(a).leave()
+            }
         }
 
         fun hide() {
             main.removeCallbacks(reconnect)
             closeThemeObserver()
+            closeFeatureObserver()
+            panelEnabled = false
             entry?.pause()
             entry?.view?.visibility = View.GONE
             closePanel()
@@ -178,6 +212,12 @@ class PanelPresenter {
         private fun closeThemeObserver() {
             val old = themeObserver
             themeObserver = null
+            try { old?.close() } catch (_: Exception) { }
+        }
+
+        private fun closeFeatureObserver() {
+            val old = featureObserver
+            featureObserver = null
             try { old?.close() } catch (_: Exception) { }
         }
 
@@ -202,12 +242,12 @@ class PanelPresenter {
             val current = entry?.view ?: return
             panelPositionTop.value = !panelPositionTop.value
             current.layoutParams = entryParams(a)
-            current.contentDescription = if (panelPositionTop.value) "番茄下载面板入口，当前位于顶部；长按切换位置" else "番茄下载面板入口，当前位于底部；长按切换位置"
+            current.contentDescription = if (panelPositionTop.value) "番茄助手入口，当前位于顶部；长按切换位置" else "番茄助手入口，当前位于底部；长按切换位置"
         }
 
         private fun openPanel() {
             val a = owner.get() ?: return
-            if (active.get() !== a || a.isDestroyed || a.isFinishing) return
+            if (!panelEnabled || active.get() !== a || a.isDestroyed || a.isFinishing) return
             if (dialog?.isShowing == true) return
             if (dialog != null) closePanel()
             pendingImport = null
@@ -283,6 +323,7 @@ class PanelPresenter {
                 menuItems = listOf(
                     PanelMenuItem("刷新当前书籍 / 目录", "tool:refresh"),
                     PanelMenuItem("TXT 导出目录", "tool:directory"),
+                    PanelMenuItem("功能设置", "tool:features"),
                     PanelMenuItem("使用说明与运行信息", "tool:help"),
                     PanelMenuItem("后台导出诊断", "tool:diagnostics")
                 )
@@ -295,7 +336,7 @@ class PanelPresenter {
             } catch (_: Exception) { "未知" }
             val text = buildString {
                 append(runtime).append("\n\n模块").append(moduleVersion).append(" · API102专用")
-                append("\n静态适配：番茄免费小说7.4.5.32")
+                append("\n静态适配：番茄免费小说 ").append(HostCompatibility.SUPPORTED)
                 append("\n\n导入数量只代表当前已加载目录，不保证整本书完整。沿宿主正常访问权限获取正文，任意章节失败即停止自动请求，不修改付费或授权判断。")
                 append("\n\n离页暂停，返回同书自动续传；手动暂停、取消或错误保持停止。重启番茄后需手动继续。")
                 append("\n\nTXT在后台导出，结果保留在任务卡片。目录在独立App设置并应用一次；导出由番茄直接完成，无需打开或保活独立App。任务与正文保存在番茄私有目录，清除番茄数据或卸载会丢失；请及时导出。")
@@ -342,13 +383,16 @@ class PanelPresenter {
             }
         }
 
-        private fun openDirectorySettings() {
+        private fun openDirectorySettings() = openModuleSettings(false)
+
+        private fun openModuleSettings(features: Boolean) {
             val a = owner.get() ?: return
             setOverlay(null)
             try {
-                a.startActivity(Intent().setClassName(ExportProtocol.MODULE, ExportProtocol.MODULE + ".MainActivity"))
+                a.startActivity(Intent().setClassName(ExportProtocol.MODULE, ExportProtocol.MODULE + ".MainActivity")
+                    .putExtra("show_features", features))
             } catch (_: Exception) {
-                showResult("无法打开模块设置，请从模块独立入口修改目录")
+                showResult("无法打开模块设置，请从模块独立入口进入")
             }
         }
 
@@ -438,6 +482,7 @@ class PanelPresenter {
 
         private fun enqueue(snapshot: ReaderBridge.Snapshot, selected: List<ReaderBridge.ChapterRef>) {
             val a = owner.get() ?: return
+            if (!panelEnabled || active.get() !== a) return
             val queue = QueueEngine.get(a)
             queue.attach(snapshot.client, snapshot.bookId)
             queue.importBook(snapshot, selected, QueueEngine.Callback { text -> result(text) })
@@ -455,7 +500,7 @@ class PanelPresenter {
 
         private fun beginExport(queue: QueueEngine, task: QueueEngine.ViewState) {
             val a = owner.get() ?: return
-            if (active.get() !== a) return
+            if (!panelEnabled || active.get() !== a) return
             val started = queue.export(task.key, a, QueueEngine.Callback { text ->
                 main.post {
                     if (owner.get()?.isDestroyed == true) return@post
@@ -475,6 +520,7 @@ class PanelPresenter {
         }
 
         private fun command(queue: QueueEngine, key: String, action: String) {
+            if (!panelEnabled || active.get() !== owner.get()) return
             queue.command(key, action)
             refreshQueue()
         }
@@ -513,6 +559,7 @@ class PanelPresenter {
                 type = "details",
                 title = task.title,
                 message = "${stateName(task.state)}\n导入范围：${task.total}章\n成功：${task.success}章 · 失败：${task.failed}章\n\n${task.note}" +
+                    "\n\n${task.timing}" +
                     (if (task.exportNote.isEmpty()) "" else "\n\n${task.exportNote}") +
                     "\n\n上述进度仅代表导入范围，不保证整本书完整。"
             ))
@@ -527,6 +574,7 @@ class PanelPresenter {
                     when (action.removePrefix("tool:")) {
                         "refresh" -> refreshCurrent()
                         "directory" -> openDirectorySettings()
+                        "features" -> openModuleSettings(true)
                         "help" -> showHelp()
                         "diagnostics" -> showDiagnostics()
                     }

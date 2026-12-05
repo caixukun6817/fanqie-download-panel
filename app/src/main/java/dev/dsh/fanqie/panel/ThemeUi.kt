@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -71,6 +72,7 @@ import top.yukonga.miuix.kmp.theme.darkColorScheme as miuixDarkColorScheme
 
 /** App-owned facade. Only this file chooses a component library. */
 private val LocalTheme = staticCompositionLocalOf { "material" }
+private val LocalCompactContent = staticCompositionLocalOf { false }
 
 object AppPalette {
     val background: Color
@@ -183,13 +185,14 @@ fun AppText(
     maxLines: Int = Int.MAX_VALUE,
 ) {
     val weight = if (bold) FontWeight.SemiBold else FontWeight.Normal
+    val lineHeight = size * (if (LocalCompactContent.current) 1.25f else 1.5f)
     if (isMiuix()) {
         MiuixText(text = text, modifier = modifier, color = color, fontSize = size,
-            fontWeight = weight, lineHeight = size * 1.5f, maxLines = maxLines,
+            fontWeight = weight, lineHeight = lineHeight, maxLines = maxLines,
             overflow = TextOverflow.Ellipsis)
     } else {
         MaterialText(text = text, modifier = modifier, color = color, fontSize = size,
-            fontWeight = weight, lineHeight = size * 1.5f, maxLines = maxLines,
+            fontWeight = weight, lineHeight = lineHeight, maxLines = maxLines,
             overflow = TextOverflow.Ellipsis)
     }
 }
@@ -201,21 +204,35 @@ fun AppButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     primary: Boolean = true,
+    compact: Boolean = false,
 ) {
-    val accessibleModifier = modifier.heightIn(min = 48.dp)
+    val accessibleModifier = if (compact) modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
+        else modifier.heightIn(min = 48.dp)
+    val compactPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp)
+    val label: @Composable () -> Unit = {
+        AppText(text, size = if (compact) 13.sp else 14.sp, bold = true, maxLines = if (compact) 2 else 3)
+    }
     if (isMiuix()) {
         MiuixButton(
             onClick = onClick, modifier = accessibleModifier, enabled = enabled,
+            minWidth = if (compact) 48.dp else MiuixButtonDefaults.MinWidth,
             minHeight = 48.dp,
+            insideMargin = if (compact) compactPadding else MiuixButtonDefaults.InsideMargin,
             colors = if (primary) MiuixButtonDefaults.buttonColorsPrimary() else MiuixButtonDefaults.buttonColors(),
-        ) { AppText(text, bold = true, maxLines = 3) }
+        ) { label() }
     } else if (primary) {
-        MaterialButton(onClick = onClick, modifier = accessibleModifier, enabled = enabled) {
-            AppText(text, bold = true, maxLines = 3)
+        if (compact) {
+            MaterialButton(onClick = onClick, modifier = accessibleModifier, enabled = enabled,
+                contentPadding = compactPadding) { label() }
+        } else {
+            MaterialButton(onClick = onClick, modifier = accessibleModifier, enabled = enabled) { label() }
         }
     } else {
-        MaterialOutlinedButton(onClick = onClick, modifier = accessibleModifier, enabled = enabled) {
-            AppText(text, bold = true, maxLines = 3)
+        if (compact) {
+            MaterialOutlinedButton(onClick = onClick, modifier = accessibleModifier, enabled = enabled,
+                contentPadding = compactPadding) { label() }
+        } else {
+            MaterialOutlinedButton(onClick = onClick, modifier = accessibleModifier, enabled = enabled) { label() }
         }
     }
 }
@@ -265,15 +282,24 @@ fun AppEntry(
 }
 
 @Composable
-fun AppCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
-    if (isMiuix()) {
-        MiuixCard(modifier = modifier, cornerRadius = 22.dp, onClick = null) {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp), content = content)
-        }
-    } else {
-        MaterialCard(modifier = modifier, shape = RoundedCornerShape(22.dp),
-            colors = MaterialCardDefaults.cardColors(containerColor = AppPalette.surface, contentColor = AppPalette.text)) {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp), content = content)
+fun AppCard(
+    modifier: Modifier = Modifier,
+    compact: Boolean = false,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    val padding = if (compact) PaddingValues(horizontal = 10.dp, vertical = 8.dp) else PaddingValues(16.dp)
+    val spacing = if (compact) 4.dp else 10.dp
+    val radius = if (compact) 12.dp else 22.dp
+    CompositionLocalProvider(LocalCompactContent provides compact) {
+        if (isMiuix()) {
+            MiuixCard(modifier = modifier, cornerRadius = radius, onClick = null) {
+                Column(Modifier.padding(padding), verticalArrangement = Arrangement.spacedBy(spacing), content = content)
+            }
+        } else {
+            MaterialCard(modifier = modifier, shape = RoundedCornerShape(radius),
+                colors = MaterialCardDefaults.cardColors(containerColor = AppPalette.surface, contentColor = AppPalette.text)) {
+                Column(Modifier.padding(padding), verticalArrangement = Arrangement.spacedBy(spacing), content = content)
+            }
         }
     }
 }
@@ -340,11 +366,13 @@ fun AppSwitch(
     label: String,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    compact: Boolean = false,
 ) {
     Row(modifier.heightIn(min = 48.dp).toggleable(
         value = checked, enabled = enabled, role = Role.Switch, onValueChange = onCheckedChange,
-    ), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        AppText(label, color = if (enabled) AppPalette.text else AppPalette.muted, modifier = Modifier.weight(1f))
+    ), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(if (compact) 8.dp else 12.dp)) {
+        AppText(label, size = if (compact) 13.sp else 14.sp,
+            color = if (enabled) AppPalette.text else AppPalette.muted, modifier = Modifier.weight(1f))
         if (isMiuix()) {
             MiuixSwitch(checked = checked, onCheckedChange = null, enabled = enabled)
         } else {
@@ -395,9 +423,11 @@ fun AppNotice(text: String, tone: String = "info", modifier: Modifier = Modifier
         "error" -> AppPalette.error
         else -> AppPalette.accent
     }
-    Box(modifier.fillMaxWidth().background(color.copy(alpha = 0.09f), RoundedCornerShape(14.dp))
-        .border(1.dp, color.copy(alpha = 0.20f), RoundedCornerShape(14.dp)).padding(12.dp)
+    val compact = LocalCompactContent.current
+    val shape = RoundedCornerShape(if (compact) 8.dp else 14.dp)
+    Box(modifier.fillMaxWidth().background(color.copy(alpha = 0.09f), shape)
+        .border(1.dp, color.copy(alpha = 0.20f), shape).padding(if (compact) 8.dp else 12.dp)
         .semantics { liveRegion = LiveRegionMode.Polite }) {
-        AppText(text, color = color, size = 13.sp)
+        AppText(text, color = color, size = if (compact) 11.sp else 13.sp)
     }
 }

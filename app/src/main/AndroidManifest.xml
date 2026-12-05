@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools" android:versionCode="10" android:versionName="0.1.9">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools" android:versionCode="18" android:versionName="0.2.7">
     <queries><package android:name="com.dragon.read" /></queries>
     <application android:label="@string/app_name" android:description="@string/app_description" android:icon="@mipmap/ic_launcher" android:theme="@style/AppTheme" android:allowBackup="false" android:supportsRtl="true" android:usesCleartextTraffic="false">
         <provider android:name="androidx.startup.InitializationProvider" tools:node="remove" />
         <receiver android:name="androidx.profileinstaller.ProfileInstallReceiver" tools:node="remove" />
         <provider android:name=".ThemeProvider" android:authorities="dev.dsh.fanqie.panel.theme" android:exported="true" android:grantUriPermissions="false" />
+        <provider android:name=".FeatureProvider" android:authorities="dev.dsh.fanqie.panel.features" android:exported="true" android:grantUriPermissions="false" />
         <service android:name=".ExportService" android:exported="true" android:stopWithTask="false" />
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>

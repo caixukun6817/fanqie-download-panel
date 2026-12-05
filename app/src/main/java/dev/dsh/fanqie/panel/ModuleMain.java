@@ -10,7 +10,7 @@ import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Modern API 102 only. Never changes the host's content/permission results. */
+/** Modern API 102 only. Chapter requests retain the host's original access results. */
 public final class ModuleMain extends XposedModule {
     private String process;
     private boolean runtimeReady;
@@ -19,6 +19,8 @@ public final class ModuleMain extends XposedModule {
     private String runtimeInfo = "运行时尚未核验";
     private final List<XposedInterface.HookHandle> handles = new ArrayList<>();
     private final PanelController panels = new PanelController();
+    private final HostSettingsEntry settingsEntry = new HostSettingsEntry(this);
+    private final LocalMembership localMembership = new LocalMembership(this);
 
     @Override public void onModuleLoaded(XposedModuleInterface.ModuleLoadedParam p) {
         process = p.getProcessName();
@@ -74,6 +76,8 @@ public final class ModuleMain extends XposedModule {
         if (!runtimeReady || !ReaderBridge.TARGET.equals(p.getPackageName())
                 || !ReaderBridge.TARGET.equals(process)) return;
         if (!directoryHooksInstalled) installDirectoryHooks();
+        settingsEntry.install(p.getClassLoader());
+        localMembership.install(p.getClassLoader());
         if (installedLoader == p.getClassLoader()) return;
         List<XposedInterface.HookHandle> attempt = new ArrayList<>();
         try {

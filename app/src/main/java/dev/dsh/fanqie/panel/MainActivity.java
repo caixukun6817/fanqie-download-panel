@@ -12,6 +12,9 @@ import android.provider.DocumentsContract;
 import androidx.activity.ComponentActivity;
 import java.io.IOException;
 import java.lang.ref.WeakReference;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
@@ -22,8 +25,8 @@ public final class MainActivity extends ComponentActivity {
     private final ExecutorService settingsIo = Executors.newSingleThreadExecutor();
     private LauncherUiState ui;
     private Uri draftTree;
-    private boolean settingsBusy, themeBusy;
-    private int refreshGeneration;
+    private boolean settingsBusy, themeBusy, featureBusy;
+    private int refreshGeneration, featureGeneration;
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -36,6 +39,18 @@ public final class MainActivity extends ComponentActivity {
     @Override protected void onResume() {
         super.onResume();
         refreshSettings();
+        refreshFeatures();
+    }
+
+    public boolean isHostSettingsEntry() {
+        Intent intent = getIntent();
+        return intent != null && intent.getBooleanExtra("from_host_settings", false);
+    }
+
+    public boolean shouldShowFeatures() {
+        Intent intent = getIntent();
+        return isHostSettingsEntry()
+                || (intent != null && intent.getBooleanExtra("show_features", false));
     }
 
     /** Called by a UI side-effect only to match system bars to the selected dark palette. */
@@ -92,6 +107,75 @@ public final class MainActivity extends ComponentActivity {
         if (settingsBusy || themeBusy || ui.getLoading()) return;
         ui.setNotice("");
         refreshSettings();
+    }
+
+    private void refreshFeatures() {
+        if (ui == null || featureBusy || !alive()) return;
+        final int generation = ++featureGeneration;
+        featureBusy = true;
+        ui.setFeatureLoaded(false);
+        ui.setFeatureBusy(true);
+        final Context context = getApplicationContext();
+        enqueueSettings(() -> {
+            try {
+                final Map<String, Boolean> values = Collections.unmodifiableMap(
+                        new LinkedHashMap<>(FeaturePreferences.snapshot(context)));
+                runOnUiThread(() -> {
+                    if (!alive() || generation != featureGeneration) return;
+                    featureBusy = false;
+                    ui.setFeatures(values);
+                    ui.setFeatureLoaded(true);
+                    ui.setFeatureBusy(false);
+                });
+            } catch (RuntimeException error) {
+                runOnUiThread(() -> {
+                    if (!alive() || generation != featureGeneration) return;
+                    featureBusy = false;
+                    ui.setFeatureBusy(false);
+                    showNotice("功能设置读取失败，请重新读取后操作", "error");
+                });
+            }
+        });
+    }
+
+    public void reloadFeatures() {
+        if (featureBusy || !alive()) return;
+        ui.setNotice("");
+        refreshFeatures();
+    }
+
+    public void setFeature(String key, boolean enabled) {
+        if (featureBusy || !ui.getFeatureLoaded() || !alive()) return;
+        FeaturePreferences.Feature selected = null;
+        for (FeaturePreferences.Feature feature : FeaturePreferences.all()) {
+            if (feature.key.equals(key)) { selected = feature; break; }
+        }
+        if (selected == null) return;
+        Boolean previous = ui.getFeatures().get(key);
+        if ((previous != null ? previous : selected.defaultEnabled) == enabled) return;
+        final String title = selected.title;
+        final int generation = ++featureGeneration;
+        featureBusy = true;
+        ui.setFeatureBusy(true);
+        enqueueSettings(() -> {
+            boolean success;
+            try { success = FeaturePreferences.set(getApplicationContext(), key, enabled); }
+            catch (RuntimeException error) { success = false; }
+            final boolean saved = success;
+            runOnUiThread(() -> {
+                if (!alive() || generation != featureGeneration) return;
+                featureBusy = false;
+                ui.setFeatureBusy(false);
+                if (saved) {
+                    Map<String, Boolean> values = new LinkedHashMap<>(ui.getFeatures());
+                    values.put(key, enabled);
+                    ui.setFeatures(Collections.unmodifiableMap(values));
+                    showNotice(title + (enabled ? "已开启，设置已保存" : "已关闭，设置已保存"), "good");
+                } else {
+                    showNotice(title + "未保存，请重试；开关保持原状态", "error");
+                }
+            });
+        });
     }
 
     public void chooseExportFolder() {
@@ -261,6 +345,7 @@ public final class MainActivity extends ComponentActivity {
 
     @Override protected void onDestroy() {
         ++refreshGeneration;
+        ++featureGeneration;
         settingsIo.shutdown();
         super.onDestroy();
     }

@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
@@ -90,16 +91,17 @@ internal fun PanelScreen(state: PanelUiState, actions: PanelActions) {
     AppSurface(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp))) {
         Column(modifier = Modifier.fillMaxWidth()) {
             Row(
-                modifier = Modifier.fillMaxWidth().padding(start = 18.dp, top = 10.dp, end = 8.dp, bottom = 10.dp),
-                verticalAlignment = Alignment.CenterVertically
+                modifier = Modifier.fillMaxWidth().padding(start = 12.dp, top = 2.dp, end = 6.dp, bottom = 2.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    AppText("番茄下载面板", size = 18.sp, bold = true, maxLines = 2)
-                    Spacer(Modifier.height(4.dp))
+                    AppText("番茄助手", size = 16.sp, bold = true, maxLines = 2)
+                    Spacer(Modifier.height(2.dp))
                     AppText("阅读页工具 · 本机保存", size = 11.sp, color = AppPalette.muted)
                 }
-                AppButton("⋯", actions.onTools, primary = false)
-                AppButton("×", actions.onClose, primary = false)
+                AppButton("⋯", actions.onTools, primary = false, compact = true)
+                AppButton("×", actions.onClose, primary = false, compact = true)
             }
             Spacer(Modifier.height(1.dp))
             Column(
@@ -107,28 +109,28 @@ internal fun PanelScreen(state: PanelUiState, actions: PanelActions) {
                     .fillMaxWidth()
                     .weight(1f, fill = false)
                     .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 16.dp, vertical = 14.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
+                    .padding(horizontal = 8.dp, vertical = 4.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                AppCard(modifier = Modifier.fillMaxWidth()) {
-                    AppText("当前阅读", size = 11.sp, color = AppPalette.muted)
-                    AppText(state.currentTitle, size = 15.sp, bold = true, maxLines = 2)
-                    if (state.currentChapter.isNotEmpty()) AppText(
+                AppCard(modifier = Modifier.fillMaxWidth(), compact = true) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        AppText("当前阅读", size = 10.sp, color = AppPalette.muted)
+                        AppText(state.currentTitle, size = 13.sp, bold = true, maxLines = 2, modifier = Modifier.weight(1f))
+                    }
+                    val readingInfo = listOf(
                         state.currentChapter,
-                        size = 12.sp,
-                        color = AppPalette.muted,
-                        maxLines = 2
-                    )
-                    AppText(state.catalogText, size = 11.sp, color = AppPalette.muted)
+                        state.catalogText.removeSuffix(" · 仅含当前已加载部分"),
+                    ).filter { it.isNotEmpty() }.joinToString(" · ")
+                    AppText(readingInfo, size = 11.sp, color = AppPalette.muted)
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        AppButton("当前章", actions.onImportCurrent, modifier = Modifier.weight(1f), primary = false)
-                        AppButton("选范围", actions.onChooseRange, modifier = Modifier.weight(1f), primary = false)
-                        AppButton("已加载目录", actions.onImportAll, modifier = Modifier.weight(1f), primary = false)
+                        AppButton("当前章", actions.onImportCurrent, modifier = Modifier.weight(1f), primary = false, compact = true)
+                        AppButton("选范围", actions.onChooseRange, modifier = Modifier.weight(1f), primary = false, compact = true)
+                        AppButton("已加载目录", actions.onImportAll, modifier = Modifier.weight(1.2f), primary = false, compact = true)
                     }
                 }
 
                 Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    AppText("下载队列", size = 14.sp, bold = true, modifier = Modifier.weight(1f))
+                    AppText("下载队列", size = 12.sp, bold = true, modifier = Modifier.weight(1f))
                     AppText("${state.queueCount} 本", size = 11.sp, color = AppPalette.muted)
                 }
                 val banner = state.globalMessage.ifEmpty { state.operationMessage }
@@ -136,14 +138,14 @@ internal fun PanelScreen(state: PanelUiState, actions: PanelActions) {
                     AppNotice(text = banner, tone = messageTone(banner), modifier = Modifier.fillMaxWidth())
                 }
                 if (state.tasks.isEmpty()) {
-                    AppCard(modifier = Modifier.fillMaxWidth()) {
-                        AppText("还没有下载任务", size = 15.sp, bold = true)
+                    AppCard(modifier = Modifier.fillMaxWidth(), compact = true) {
+                        AppText("还没有下载任务", size = 14.sp, bold = true)
                         AppText("从上方导入章节，进度会显示在这里。", size = 12.sp, color = AppPalette.muted)
                     }
                 } else {
                     state.tasks.forEach { task -> TaskCard(task, actions) }
                 }
-                AppText("进度仅代表导入范围，不保证整本目录完整。", size = 11.sp, color = AppPalette.muted)
+                AppText("目录仅含已加载部分；进度仅代表导入范围，不保证整本完整。", size = 11.sp, color = AppPalette.muted)
             }
         }
     }
@@ -153,27 +155,29 @@ internal fun PanelScreen(state: PanelUiState, actions: PanelActions) {
 @Composable
 private fun TaskCard(task: PanelTask, actions: PanelActions) {
     val tone = stateColor(task.state)
-    AppCard(modifier = Modifier.fillMaxWidth()) {
-        AppText(task.title, size = 16.sp, bold = true, maxLines = 2, modifier = Modifier.fillMaxWidth().clickable { actions.onTaskDetails(task.key) })
-        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            AppText(stateName(task.state), size = 11.sp, color = tone)
-            Spacer(Modifier.weight(1f))
-            AppText("${task.success} / ${task.total} 章", size = 12.sp, color = AppPalette.muted)
+    AppCard(modifier = Modifier.fillMaxWidth(), compact = true) {
+        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            AppText(task.title, size = 13.sp, bold = true, maxLines = 2,
+                modifier = Modifier.weight(1f).clickable { actions.onTaskDetails(task.key) })
+            AppText(stateName(task.state), size = 10.sp, color = tone)
         }
-        val fraction = if (task.total > 0) (task.success.toFloat() / task.total).coerceIn(0f, 1f) else 0f
-        AppProgress(progress = fraction, modifier = Modifier.fillMaxWidth())
-        var detail = if (task.state == "done") "本次导入范围已保存，可导出 TXT" else task.note
-        if (task.failed > 0) detail = "失败 ${task.failed} 章 · $detail"
-        AppText(detail, size = 11.sp, color = if (task.failed > 0 || task.state == "error") AppPalette.error else AppPalette.muted, maxLines = 3, modifier = Modifier.clickable { actions.onTaskDetails(task.key) })
-        if (task.exportNote.isNotEmpty()) {
-            val exportTone = when (task.exportState) {
-                "error" -> AppPalette.error
-                "done" -> AppPalette.good
-                else -> AppPalette.accent
+        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                val counts = "${task.success}/${task.total} 章" +
+                    if (task.failed > 0) " · 失败 ${task.failed}" else ""
+                AppText(counts, size = 11.sp,
+                    color = if (task.failed > 0) AppPalette.error else AppPalette.muted,
+                    modifier = Modifier.clickable { actions.onTaskDetails(task.key) })
+                val fraction = if (task.total > 0) (task.success.toFloat() / task.total).coerceIn(0f, 1f) else 0f
+                AppProgress(progress = fraction, modifier = Modifier.fillMaxWidth())
+                if (task.state != "done" && task.note.isNotEmpty()) {
+                    AppText(task.note, size = 11.sp,
+                        color = if (task.state == "error") AppPalette.error else AppPalette.muted,
+                        maxLines = 2, modifier = Modifier.clickable { actions.onTaskDetails(task.key) })
+                }
             }
-            AppText(task.exportNote, size = 12.sp, color = exportTone)
-        }
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             val busy = task.exporting || task.state == "deleting"
             val caption = when {
                 task.exporting -> "正在导出…"
@@ -186,15 +190,25 @@ private fun TaskCard(task: PanelTask, actions: PanelActions) {
             AppButton(
                 caption,
                 onClick = { actions.onOverlayAction("primary:${task.key}") },
-                modifier = Modifier.weight(1f),
-                enabled = !busy
+                modifier = Modifier.widthIn(max = 108.dp),
+                enabled = !busy,
+                compact = true
             )
             AppButton(
                 "更多",
                 onClick = { actions.onTaskActions(task.key) },
                 primary = false,
-                enabled = !busy
+                enabled = !busy,
+                compact = true
             )
+        }
+        if (task.exportNote.isNotEmpty()) {
+            val exportTone = when (task.exportState) {
+                "error" -> AppPalette.error
+                "done" -> AppPalette.good
+                else -> AppPalette.accent
+            }
+            AppText(task.exportNote, size = 11.sp, color = exportTone)
         }
     }
 }

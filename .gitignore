@@ -16,6 +16,7 @@ analysis/
 .publish-preview/
 release-assets/
 .todo.md
+ui-backup.txt
 latest-apk.txt
 build-report.json
 # Local tools and editor state
